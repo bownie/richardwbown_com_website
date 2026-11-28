@@ -2,6 +2,7 @@
 import { existsSync } from "node:fs";
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { categorySlug } from "../utils/category-slug";
 import { sitePath } from "../utils/site-url";
 
 const posts = (await getCollection("posts")).filter(
@@ -36,8 +37,8 @@ const hasPaper = existsSync(paperPath);
     <h1>Writing</h1>
     <p class="lede">A selection of writing on software and the systems around it.</p>
     {groupedPosts.map(({ category, posts: categoryPosts }) => (
-      <section aria-labelledby={`category-${category}`}>
-        <h2 id={`category-${category}`}>{category}</h2>
+      <section aria-labelledby={`category-${categorySlug(category)}`}>
+        <h2 id={`category-${categorySlug(category)}`}>{category}</h2>
         <ul class="post-list">
           {categoryPosts.map((post) => (
             <li>

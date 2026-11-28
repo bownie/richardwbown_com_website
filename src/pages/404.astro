@@ -1,20 +1,80 @@
 ---
+import { getCollection, type CollectionEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { categorySlug } from "../utils/category-slug";
 import { sitePath } from "../utils/site-url";
+
+const categories = [
+  "Architecture",
+  "Platform engineering",
+  "Delivery & systems thinking",
+  "People & teams"
+] as const;
+
+// Most-read pieces, so a visitor arriving from a dead WordPress URL has
+// something worth reading rather than a blank page.
+const popularSlugs = [
+  "daniel-pinks-drive-and-what-self-determination-theory-sdt-really-says",
+  "james-camerons-terrible-art-is-an-warning-to-us-all",
+  "33-practical-tips-for-freelance-software-engineers",
+  "residues-time-change-and-uncertainty-in-software-architecture-barry-oreilly",
+  "the-passive-aggressive-pull-request"
+];
+
+const posts = await getCollection("posts");
+const popular = popularSlugs
+  .map((slug) => posts.find((post) => post.id.replace(/\.mdx?$/, "") === slug))
+  .filter((post): post is CollectionEntry<"posts"> => Boolean(post));
 ---
 
 <BaseLayout
   title="Page not found — Richard W. Bown"
-  description="The page you requested could not be found."
+  description="That page no longer exists. Browse the writing by category, or start with the most-read posts."
   canonicalPath="404.html"
 >
   <div class="reading-layout">
     <h1>Page not found</h1>
-    <p>The page you requested could not be found.</p>
-    <ul class="link-list">
-      <li><a href={sitePath("")}>Home</a></li>
-      <li><a href={sitePath("writing/")}>Writing</a></li>
-    </ul>
+    <p class="lede">
+      That URL no longer exists. If you followed an old link to an article, it
+      is probably in the writing index — everything below is live.
+    </p>
+
+    <section aria-labelledby="not-found-sections">
+      <h2 id="not-found-sections">Start here</h2>
+      <ul class="post-list">
+        <li><a href={sitePath("writing/")}>All writing</a></li>
+        <li><a href={sitePath("about/")}>About Richard</a></li>
+        <li><a href={sitePath("work-with-me/")}>Work with me</a></li>
+        <li><a href={sitePath("contact/")}>Contact</a></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="not-found-categories">
+      <h2 id="not-found-categories">By category</h2>
+      <ul class="post-list">
+        {categories.map((category) => (
+          <li>
+            <a href={`${sitePath("writing/")}#category-${categorySlug(category)}`}>
+              {category}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="not-found-popular">
+      <h2 id="not-found-popular">Most read</h2>
+      <ul class="post-list">
+        {popular.map((post) => (
+          <li>
+            <a href={sitePath(`${post.id.replace(/\.mdx?$/, "")}/`)}>
+              {post.data.title}
+            </a>
+            <p class="post-summary">{post.data.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   </div>
 </BaseLayout>
 
