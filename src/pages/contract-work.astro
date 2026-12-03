@@ -25,7 +25,7 @@ const roles = [
 
 const environments = [
   "AWS and Azure, including landing zones, IAM, networking and cost control.",
-  "On-premises and hybrid estates — VMware, OpenShift and Kubernetes, and the systems nobody wants to touch.",
+  "On-premises and hybrid estates — VMware, OpenShift, Kubernetes and HPC clusters, and the systems nobody wants to touch.",
   "Infrastructure as code and delivery automation: Terraform, GitHub Actions, Azure DevOps.",
   "Regulated and complex enterprises: banking, insurance, and Dutch product organisations at scale."
 ];
@@ -130,8 +130,9 @@ const evidence = [
         environments, most of it in the Netherlands: Rabobank, Shell, Ahold
         Delhaize, Nationale-Nederlanden, Twinfield/Wolters Kluwer, and earlier
         JP Morgan, Swiss Re and Philips. I'm a Team Topologies Advocate and a
-        contributor to the second edition of the book, and I write publicly
-        about the work — which means you can read how I think before we speak.
+        contributor to the second edition of the book, AWS Certified Solutions
+        Architect, and I write publicly about the work — which means you can
+        read how I think before we speak.
       </p>
       <ul class="post-list">
         {evidence.map((item) => (
@@ -155,7 +156,7 @@ const evidence = [
         <li><a href={sitePath(contract.cvFile)}>Download CV (PDF)</a></li>
       </ul>
       <p class="muted">
-        Richard W. Bown · KvK {contract.kvk} · BTW-id {contract.btw}
+        {contract.tradingName} · KvK {contract.kvk} · BTW-id {contract.btw}
       </p>
     </section>
 
