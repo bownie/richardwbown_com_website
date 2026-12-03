@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { socialLinks } from "../data/social-links";
+import { sitePath } from "../utils/site-url";
 ---
 
 <BaseLayout
@@ -15,5 +16,9 @@ import { socialLinks } from "../data/social-links";
       <li><a href={socialLinks.linkedin}>LinkedIn</a></li>
       <li><a href={socialLinks.bluesky}>Bluesky</a></li>
     </ul>
+    <p class="muted">
+      For contract or advisory work, see
+      <a href={sitePath("contract-work/")}>contract work</a>.
+    </p>
   </div>
 </BaseLayout>

@@ -1,0 +1,140 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { contract } from "../data/contract";
+import { socialLinks } from "../data/social-links";
+import { sitePath } from "../utils/site-url";
+
+const roles = [
+  {
+    title: "Senior DevOps engineer",
+    body: "Delivery and infrastructure automation across AWS, Azure and on-premises estates: CI/CD pipelines, infrastructure as code, release automation and environment lifecycle management."
+  },
+  {
+    title: "Senior platform engineer",
+    body: "Design, build and operation of internal platforms and developer tooling: Kubernetes platforms, golden paths, self-service provisioning and the software catalogue behind them."
+  }
+];
+
+const roleNote =
+  "I work as a senior individual contributor. Leading a platform or DevOps team for the duration of an engagement is possible where it is required, but hands-on engineering rather than line management is my preference.";
+
+const environments = [
+  "AWS and Azure, including landing zones, identity and access management, networking and cost control.",
+  "On-premises and hybrid estates: VMware, OpenShift, Kubernetes and HPC clusters.",
+  "Kubernetes (EKS/AKS), Terraform, Terragrunt, Ansible, Packer, Python and Docker.",
+  "Delivery automation: GitOps, ArgoCD, GitHub Actions, GitLab CI and Azure DevOps.",
+  "Regulated environments in banking, insurance and payments, with SOx, ISO 27001, ISAE 3402 and SOC 2 controls."
+];
+
+const security = [
+  "Security patching and vulnerability remediation across large cloud estates, including approximately 400 AWS instances supporting Murex development and test environments at Rabobank.",
+  "CIS-hardened image build pipelines, and automation for consistent and repeatable environment recycling.",
+  "Compliance-aligned delivery: implementing and evidencing controls for SOx, ISO 27001, ISAE 3402 and SOC 2."
+];
+
+const evidence = [
+  {
+    href: "what-you-need-to-know-before-running-a-backstage-proof-of-concept/",
+    label: "What a Backstage proof of concept really costs a platform team"
+  },
+  {
+    href: "legacy-systems-and-the-cost-of-hidden-technical-debt/",
+    label: "Legacy systems and the cost of hidden technical debt"
+  }
+];
+---
+
+<BaseLayout
+  image="og/page-contract-work.jpg"
+  title="Contract work — Richard W. Bown"
+  description="Senior DevOps and platform engineering contracts across Europe: AWS, Azure, on-premises and hybrid, with security patching, Kubernetes, Terraform and CI/CD."
+  canonicalPath="contract-work/"
+>
+  <div class="reading-layout">
+    <h1>Contract work</h1>
+    <p class="lede">
+      Senior DevOps and platform engineering engagements for organisations in
+      the Netherlands and across Europe. Thirty years in software,
+      infrastructure and cloud, with current hands-on work in AWS, Azure,
+      on-premises and hybrid estates, security patching and regulated delivery.
+    </p>
+
+    <section aria-labelledby="roles">
+      <h2 id="roles">Roles</h2>
+      <ul class="post-list">
+        {roles.map((role) => (
+          <li>
+            <h3>{role.title}</h3>
+            <p class="post-summary">{role.body}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="muted">{roleNote}</p>
+    </section>
+
+    <section aria-labelledby="environments">
+      <h2 id="environments">Environments and tooling</h2>
+      <ul class="post-list">
+        {environments.map((environment) => (
+          <li>
+            <p>{environment}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="security">
+      <h2 id="security">Security and patching</h2>
+      <ul class="post-list">
+        {security.map((item) => (
+          <li>
+            <p>{item}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+      <p class="perspective-copy">
+        Thirty years in software, infrastructure and cloud, including banking,
+        insurance and other complex enterprise environments: Rabobank, Royal
+        Dutch Shell, Ahold Delhaize, Nationale-Nederlanden, Twinfield/Wolters
+        Kluwer, and earlier JP Morgan, Swiss Re, Philips and Bank of Ireland.
+        Team Topologies Advocate and contributor to the second edition of the
+        book; AWS Certified Solutions Architect. I write publicly on platform
+        engineering and socio-technical architecture.
+      </p>
+      <ul class="post-list">
+        {evidence.map((item) => (
+          <li>
+            <p><a href={sitePath(item.href)}>{item.label}</a></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="contact">
+      <h2 id="contact">Contact</h2>
+      <p class="perspective-copy">
+        Enquiries are best made through LinkedIn. The CV is available below,
+        together with the company details required for contracting.
+      </p>
+      <ul class="contact-links">
+        <li><a href={socialLinks.linkedin}>LinkedIn</a></li>
+        <li><a href={sitePath(contract.cvFile)}>Download CV (PDF)</a></li>
+      </ul>
+      <p class="muted">
+        {contract.tradingName} · KvK {contract.kvk} · BTW-id {contract.btw}
+      </p>
+    </section>
+
+    <section aria-labelledby="advisory">
+      <h2 id="advisory">Advisory work</h2>
+      <p class="perspective-copy">
+        For advisory engagements — platform strategy, developer experience or an
+        architecture review — see <a href={sitePath("work-with-me/")}>work with me</a>.
+      </p>
+    </section>
+  </div>
+</BaseLayout>
