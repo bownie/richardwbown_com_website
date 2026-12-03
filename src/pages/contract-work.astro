@@ -6,42 +6,44 @@ import { sitePath } from "../utils/site-url";
 
 const roles = [
   {
-    title: "Platform engineer, hands-on",
-    body: "Building and running the platform rather than drawing it: the pipelines, the golden paths, the catalogue, the cluster and the cloud accounts behind it."
+    title: "Senior DevOps engineer",
+    body: "Delivery and infrastructure automation across AWS, Azure and on-premises estates: CI/CD pipelines, infrastructure as code, release automation and environment lifecycle management."
   },
   {
-    title: "Platform and infrastructure architect",
-    body: "Working out the boundaries, the interfaces and the build-versus-buy calls — and testing them against a real estate of legacy systems rather than a whiteboard."
-  },
-  {
-    title: "Cloud architect across AWS, Azure and on-prem",
-    body: "Landing zones, account structure, networking and identity, with hybrid and on-prem systems in the picture because in Dutch enterprises they usually are."
-  },
-  {
-    title: "DevOps coach or platform team lead",
-    body: "Stepping in as the technical lead for a platform or DevOps team for the duration — including the Team Topologies and cognitive-load work that decides whether the team can carry it afterwards."
+    title: "Senior platform engineer",
+    body: "Design, build and operation of internal platforms and developer tooling: Kubernetes platforms, golden paths, self-service provisioning and the software catalogue behind them."
   }
 ];
 
+const roleNote =
+  "I work as a senior individual contributor. Leading a platform or DevOps team for the duration of an engagement is possible where it is required, but hands-on engineering rather than line management is my preference.";
+
 const environments = [
-  "AWS and Azure, including landing zones, IAM, networking and cost control.",
-  "On-premises and hybrid estates — VMware, OpenShift, Kubernetes and HPC clusters, and the systems nobody wants to touch.",
-  "Infrastructure as code and delivery automation: Terraform, GitHub Actions, Azure DevOps.",
-  "Regulated and complex enterprises: banking, insurance, and Dutch product organisations at scale."
+  "AWS and Azure, including landing zones, identity and access management, networking and cost control.",
+  "On-premises and hybrid estates: VMware, OpenShift, Kubernetes and HPC clusters.",
+  "Kubernetes (EKS/AKS), Terraform, Terragrunt, Ansible, Packer, Python and Docker.",
+  "Delivery automation: GitOps, ArgoCD, GitHub Actions, GitLab CI and Azure DevOps.",
+  "Regulated environments in banking, insurance and payments, with SOx, ISO 27001, ISAE 3402 and SOC 2 controls."
+];
+
+const security = [
+  "Security patching and vulnerability remediation across large cloud estates, including approximately 400 AWS instances supporting Murex development and test environments at Rabobank.",
+  "CIS-hardened image build pipelines, and automation for consistent and repeatable environment recycling.",
+  "Compliance-aligned delivery: implementing and evidencing controls for SOx, ISO 27001, ISAE 3402 and SOC 2."
 ];
 
 const forms = [
   {
     title: "Opdracht on ZZP terms",
-    body: "An overeenkomst van opdracht with a modelovereenkomst, invoiced by the hour or against agreed outcomes. I work under my own company, with my own insurance and equipment."
+    body: "An overeenkomst van opdracht under a modelovereenkomst, invoiced by the hour or against agreed outcomes. Work is carried out under my own company, Tulipesque VOF, with my own insurance and equipment."
   },
   {
     title: "Through a bemiddelaar or MSP",
-    body: "As a ZZP subcontractor behind a broker, detacheringsbureau or framework supplier — including public-sector DAS and Mantel routes, where the contract sits with the party already on the framework."
+    body: "Engagement as a ZZP subcontractor behind a broker, detacheringsbureau or framework supplier, including public-sector DAS and Mantel routes where the contract is held by the party already on the framework."
   },
   {
-    title: "Interim, three to twelve months",
-    body: "Embedded with the team, on your tooling and in your ceremonies, typically three or four days a week. Scope, deliverables and duration are agreed in the contract before we start."
+    title: "Duration and working pattern",
+    body: "Typically three to twelve months, three to four days per week. Scope, deliverables and duration are agreed in the contract before the engagement starts."
   }
 ];
 
@@ -60,20 +62,22 @@ const evidence = [
 <BaseLayout
   image="og/page-contract-work.jpg"
   title="Contract work — Richard W. Bown"
-  description="Interim platform, cloud and infrastructure work in the Netherlands: platform engineering, platform architecture and DevOps team strengthening across AWS, Azure and on-prem. Three to twelve months, as a ZZP opdracht or through a bemiddelaar."
+  description="Senior DevOps and platform engineering contracts across Europe: AWS, Azure, on-premises and hybrid, with security patching, Kubernetes, Terraform and CI/CD. Three to twelve months, as a ZZP opdracht or through a bemiddelaar."
   canonicalPath="contract-work/"
 >
   <div class="reading-layout">
     <h1>Contract work</h1>
     <p class="lede">
-      I take interim and contract work on platform, cloud and infrastructure
-      teams in the Netherlands: senior, hands-on, for three to twelve months.
-      AWS, Azure, on-prem and hybrid, with a preference for the messy regulated
-      estates where the interesting problems live.
+      Senior DevOps and platform engineering engagements for organisations in
+      the Netherlands and across Europe. Thirty years in software,
+      infrastructure and cloud, with current hands-on work in AWS, Azure,
+      on-premises and hybrid estates, security patching and regulated delivery.
+      Available as a senior individual contributor for defined periods of three
+      to twelve months.
     </p>
 
     <section aria-labelledby="roles">
-      <h2 id="roles">The roles I fill</h2>
+      <h2 id="roles">Roles</h2>
       <ul class="post-list">
         {roles.map((role) => (
           <li>
@@ -82,10 +86,11 @@ const evidence = [
           </li>
         ))}
       </ul>
+      <p class="muted">{roleNote}</p>
     </section>
 
     <section aria-labelledby="environments">
-      <h2 id="environments">Where I work</h2>
+      <h2 id="environments">Environments and tooling</h2>
       <ul class="post-list">
         {environments.map((environment) => (
           <li>
@@ -95,8 +100,19 @@ const evidence = [
       </ul>
     </section>
 
+    <section aria-labelledby="security">
+      <h2 id="security">Security and patching</h2>
+      <ul class="post-list">
+        {security.map((item) => (
+          <li>
+            <p>{item}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
     <section aria-labelledby="engagement">
-      <h2 id="engagement">How I'm engaged</h2>
+      <h2 id="engagement">Engagement</h2>
       <ul class="post-list">
         {forms.map((form) => (
           <li>
@@ -115,25 +131,26 @@ const evidence = [
           <p class="post-summary">{contract.availability}</p>
         </li>
         <li>
-          <h3>Where</h3>
+          <h3>Location</h3>
           <p class="post-summary">
-            The Netherlands — on-site, hybrid, or mostly remote with regular
-            days in the office. Travel within the country is included.
+            Based in the Netherlands and available across Europe: on-site,
+            hybrid, or remote with agreed on-site attendance. Travel within
+            Europe is included.
           </p>
         </li>
       </ul>
     </section>
 
-    <section aria-labelledby="why-me">
-      <h2 id="why-me">Why me</h2>
+    <section aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
       <p class="perspective-copy">
-        Thirty years across banking, insurance and complex enterprise
-        environments, most of it in the Netherlands: Rabobank, Shell, Ahold
-        Delhaize, Nationale-Nederlanden, Twinfield/Wolters Kluwer, and earlier
-        JP Morgan, Swiss Re and Philips. I'm a Team Topologies Advocate and a
-        contributor to the second edition of the book, AWS Certified Solutions
-        Architect, and I write publicly about the work — which means you can
-        read how I think before we speak.
+        Thirty years in software, infrastructure and cloud, including banking,
+        insurance and other complex enterprise environments: Rabobank, Royal
+        Dutch Shell, Ahold Delhaize, Nationale-Nederlanden, Twinfield/Wolters
+        Kluwer, and earlier JP Morgan, Swiss Re, Philips and Bank of Ireland.
+        Team Topologies Advocate and contributor to the second edition of the
+        book; AWS Certified Solutions Architect. I write publicly on platform
+        engineering and socio-technical architecture.
       </p>
       <ul class="post-list">
         {evidence.map((item) => (
@@ -145,11 +162,11 @@ const evidence = [
     </section>
 
     <section aria-labelledby="next-step">
-      <h2 id="next-step">Next step</h2>
+      <h2 id="next-step">Contact</h2>
       <p class="perspective-copy">
-        Email is best: a short description of the team, the environment and the
-        gap you need filled is enough to start. If a call makes more sense,
-        LinkedIn works too.
+        Please email a short description of the environment, the team and the
+        requirement. LinkedIn is also appropriate. The CV is available below,
+        together with the company details required for contracting.
       </p>
       <ul class="contact-links">
         <li><a href={`mailto:${contract.email}`} data-ga-event="cta_click" data-ga-destination="email">{contract.email}</a></li>
@@ -162,12 +179,10 @@ const evidence = [
     </section>
 
     <section aria-labelledby="advisory">
-      <h2 id="advisory">If you need advice rather than capacity</h2>
+      <h2 id="advisory">Advisory work</h2>
       <p class="perspective-copy">
-        Reviewing a platform strategy, a developer experience problem or an
-        architecture decision is a different engagement — shorter, and usually
-        with you in the room rather than in the team. That lives on
-        <a href={sitePath("work-with-me/")}>work with me</a>.
+        For advisory engagements — platform strategy, developer experience or an
+        architecture review — see <a href={sitePath("work-with-me/")}>work with me</a>.
       </p>
     </section>
   </div>
