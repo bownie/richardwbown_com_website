@@ -1,10 +1,8 @@
-// The facts a buyer, bemiddelaar or procurement desk asks for, in one place.
+// The company details a buyer or procurement desk asks for, in one place.
+// Contact is deliberately not here: enquiries go through LinkedIn.
 export const contract = {
   tradingName: "Tulipesque VOF",
-  email: "me@richardwbown.com",
   kvk: "71793542",
   btw: "NL858851969B01",
-  availability:
-    "Currently engaged at Rabobank. Enquiries regarding the next available start date are welcome.",
   cvFile: "cv/richard-bown-cv.pdf"
 };

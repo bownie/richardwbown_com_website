@@ -32,21 +32,6 @@ const security = [
   "Compliance-aligned delivery: implementing and evidencing controls for SOx, ISO 27001, ISAE 3402 and SOC 2."
 ];
 
-const forms = [
-  {
-    title: "Opdracht on ZZP terms",
-    body: "An overeenkomst van opdracht under a modelovereenkomst, invoiced by the hour or against agreed outcomes. Work is carried out under my own company, Tulipesque VOF, with my own insurance and equipment."
-  },
-  {
-    title: "Through a bemiddelaar or MSP",
-    body: "Engagement as a ZZP subcontractor behind a broker, detacheringsbureau or framework supplier, including public-sector DAS and Mantel routes where the contract is held by the party already on the framework."
-  },
-  {
-    title: "Duration and working pattern",
-    body: "Typically three to twelve months, three to four days per week. Scope, deliverables and duration are agreed in the contract before the engagement starts."
-  }
-];
-
 const evidence = [
   {
     href: "what-you-need-to-know-before-running-a-backstage-proof-of-concept/",
@@ -62,7 +47,7 @@ const evidence = [
 <BaseLayout
   image="og/page-contract-work.jpg"
   title="Contract work — Richard W. Bown"
-  description="Senior DevOps and platform engineering contracts across Europe: AWS, Azure, on-premises and hybrid, with security patching, Kubernetes, Terraform and CI/CD. Three to twelve months, as a ZZP opdracht or through a bemiddelaar."
+  description="Senior DevOps and platform engineering contracts across Europe: AWS, Azure, on-premises and hybrid, with security patching, Kubernetes, Terraform and CI/CD."
   canonicalPath="contract-work/"
 >
   <div class="reading-layout">
@@ -72,8 +57,6 @@ const evidence = [
       the Netherlands and across Europe. Thirty years in software,
       infrastructure and cloud, with current hands-on work in AWS, Azure,
       on-premises and hybrid estates, security patching and regulated delivery.
-      Available as a senior individual contributor for defined periods of three
-      to twelve months.
     </p>
 
     <section aria-labelledby="roles">
@@ -111,36 +94,6 @@ const evidence = [
       </ul>
     </section>
 
-    <section aria-labelledby="engagement">
-      <h2 id="engagement">Engagement</h2>
-      <ul class="post-list">
-        {forms.map((form) => (
-          <li>
-            <h3>{form.title}</h3>
-            <p class="post-summary">{form.body}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section aria-labelledby="availability">
-      <h2 id="availability">Availability and location</h2>
-      <ul class="post-list">
-        <li>
-          <h3>Current availability</h3>
-          <p class="post-summary">{contract.availability}</p>
-        </li>
-        <li>
-          <h3>Location</h3>
-          <p class="post-summary">
-            Based in the Netherlands and available across Europe: on-site,
-            hybrid, or remote with agreed on-site attendance. Travel within
-            Europe is included.
-          </p>
-        </li>
-      </ul>
-    </section>
-
     <section aria-labelledby="experience">
       <h2 id="experience">Experience</h2>
       <p class="perspective-copy">
@@ -161,15 +114,13 @@ const evidence = [
       </ul>
     </section>
 
-    <section aria-labelledby="next-step">
-      <h2 id="next-step">Contact</h2>
+    <section aria-labelledby="contact">
+      <h2 id="contact">Contact</h2>
       <p class="perspective-copy">
-        Please email a short description of the environment, the team and the
-        requirement. LinkedIn is also appropriate. The CV is available below,
+        Enquiries are best made through LinkedIn. The CV is available below,
         together with the company details required for contracting.
       </p>
       <ul class="contact-links">
-        <li><a href={`mailto:${contract.email}`} data-ga-event="cta_click" data-ga-destination="email">{contract.email}</a></li>
         <li><a href={socialLinks.linkedin}>LinkedIn</a></li>
         <li><a href={sitePath(contract.cvFile)}>Download CV (PDF)</a></li>
       </ul>
