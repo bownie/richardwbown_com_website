@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { contract } from "../data/contract";
 import { socialLinks } from "../data/social-links";
 ---
 
@@ -12,6 +13,7 @@ import { socialLinks } from "../data/social-links";
   <div class="reading-layout">
     <h1>Contact</h1>
     <ul class="link-list">
+      <li><a href={`mailto:${contract.email}`}>{contract.email}</a></li>
       <li><a href={socialLinks.linkedin}>LinkedIn</a></li>
       <li><a href={socialLinks.bluesky}>Bluesky</a></li>
     </ul>

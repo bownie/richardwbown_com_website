@@ -1,0 +1,172 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { contract } from "../data/contract";
+import { socialLinks } from "../data/social-links";
+import { sitePath } from "../utils/site-url";
+
+const roles = [
+  {
+    title: "Platform engineer, hands-on",
+    body: "Building and running the platform rather than drawing it: the pipelines, the golden paths, the catalogue, the cluster and the cloud accounts behind it."
+  },
+  {
+    title: "Platform and infrastructure architect",
+    body: "Working out the boundaries, the interfaces and the build-versus-buy calls — and testing them against a real estate of legacy systems rather than a whiteboard."
+  },
+  {
+    title: "Cloud architect across AWS, Azure and on-prem",
+    body: "Landing zones, account structure, networking and identity, with hybrid and on-prem systems in the picture because in Dutch enterprises they usually are."
+  },
+  {
+    title: "DevOps coach or platform team lead",
+    body: "Stepping in as the technical lead for a platform or DevOps team for the duration — including the Team Topologies and cognitive-load work that decides whether the team can carry it afterwards."
+  }
+];
+
+const environments = [
+  "AWS and Azure, including landing zones, IAM, networking and cost control.",
+  "On-premises and hybrid estates — VMware, OpenShift and Kubernetes, and the systems nobody wants to touch.",
+  "Infrastructure as code and delivery automation: Terraform, GitHub Actions, Azure DevOps.",
+  "Regulated and complex enterprises: banking, insurance, and Dutch product organisations at scale."
+];
+
+const forms = [
+  {
+    title: "Opdracht on ZZP terms",
+    body: "An overeenkomst van opdracht with a modelovereenkomst, invoiced by the hour or against agreed outcomes. I work under my own company, with my own insurance and equipment."
+  },
+  {
+    title: "Through a bemiddelaar or MSP",
+    body: "As a ZZP subcontractor behind a broker, detacheringsbureau or framework supplier — including public-sector DAS and Mantel routes, where the contract sits with the party already on the framework."
+  },
+  {
+    title: "Interim, three to twelve months",
+    body: "Embedded with the team, on your tooling and in your ceremonies, typically three or four days a week. Scope, deliverables and duration are agreed in the contract before we start."
+  }
+];
+
+const evidence = [
+  {
+    href: "what-you-need-to-know-before-running-a-backstage-proof-of-concept/",
+    label: "What a Backstage proof of concept really costs a platform team"
+  },
+  {
+    href: "legacy-systems-and-the-cost-of-hidden-technical-debt/",
+    label: "Legacy systems and the cost of hidden technical debt"
+  }
+];
+---
+
+<BaseLayout
+  title="Contract work — Richard W. Bown"
+  description="Interim platform, cloud and infrastructure work in the Netherlands: platform engineering, platform architecture and DevOps team strengthening across AWS, Azure and on-prem. Three to twelve months, as a ZZP opdracht or through a bemiddelaar."
+  canonicalPath="contract-work/"
+>
+  <div class="reading-layout">
+    <h1>Contract work</h1>
+    <p class="lede">
+      I take interim and contract work on platform, cloud and infrastructure
+      teams in the Netherlands: senior, hands-on, for three to twelve months.
+      AWS, Azure, on-prem and hybrid, with a preference for the messy regulated
+      estates where the interesting problems live.
+    </p>
+
+    <section aria-labelledby="roles">
+      <h2 id="roles">The roles I fill</h2>
+      <ul class="post-list">
+        {roles.map((role) => (
+          <li>
+            <h3>{role.title}</h3>
+            <p class="post-summary">{role.body}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="environments">
+      <h2 id="environments">Where I work</h2>
+      <ul class="post-list">
+        {environments.map((environment) => (
+          <li>
+            <p>{environment}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="engagement">
+      <h2 id="engagement">How I'm engaged</h2>
+      <ul class="post-list">
+        {forms.map((form) => (
+          <li>
+            <h3>{form.title}</h3>
+            <p class="post-summary">{form.body}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="availability">
+      <h2 id="availability">Availability and location</h2>
+      <ul class="post-list">
+        <li>
+          <h3>Current availability</h3>
+          <p class="post-summary">{contract.availability}</p>
+        </li>
+        <li>
+          <h3>Where</h3>
+          <p class="post-summary">
+            The Netherlands — on-site, hybrid, or mostly remote with regular
+            days in the office. Travel within the country is included.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="why-me">
+      <h2 id="why-me">Why me</h2>
+      <p class="perspective-copy">
+        Thirty years across banking, insurance and complex enterprise
+        environments, most of it in the Netherlands: Rabobank, Shell, Ahold
+        Delhaize, Nationale-Nederlanden, Twinfield/Wolters Kluwer, and earlier
+        JP Morgan, Swiss Re and Philips. I'm a Team Topologies Advocate and a
+        contributor to the second edition of the book, and I write publicly
+        about the work — which means you can read how I think before we speak.
+      </p>
+      <ul class="post-list">
+        {evidence.map((item) => (
+          <li>
+            <p><a href={sitePath(item.href)}>{item.label}</a></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="next-step">
+      <h2 id="next-step">Next step</h2>
+      <p class="perspective-copy">
+        Email is best: a short description of the team, the environment and the
+        gap you need filled is enough to start. If a call makes more sense,
+        LinkedIn works too.
+      </p>
+      <ul class="contact-links">
+        <li><a href={`mailto:${contract.email}`} data-ga-event="cta_click" data-ga-destination="email">{contract.email}</a></li>
+        <li><a href={socialLinks.linkedin}>LinkedIn</a></li>
+        <li><a href={sitePath(contract.cvFile)}>Download CV (PDF)</a></li>
+      </ul>
+      <p class="muted">
+        Richard W. Bown · KvK {contract.kvk} · BTW-id {contract.btw}
+      </p>
+    </section>
+
+    <section aria-labelledby="advisory">
+      <h2 id="advisory">If you need advice rather than capacity</h2>
+      <p class="perspective-copy">
+        Reviewing a platform strategy, a developer experience problem or an
+        architecture decision is a different engagement — shorter, and usually
+        with you in the room rather than in the team. That lives on
+        <a href={sitePath("work-with-me/")}>work with me</a>.
+      </p>
+    </section>
+  </div>
+</BaseLayout>
