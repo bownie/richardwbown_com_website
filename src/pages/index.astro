@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { contract } from "../data/contract";
 import { ideas } from "../data/ideas";
 import { socialLinks } from "../data/social-links";
 import { talks } from "../data/talks";
@@ -39,17 +40,39 @@ const person = {
 
 <BaseLayout
   image="og/page-home.jpg"
-  title="Richard W. Bown — Software Architect"
-  description="Writing and appearances on software architecture, platform engineering, and software delivery."
+  title="Richard W. Bown — Senior Platform and DevOps Engineer"
+  description="Senior platform and DevOps engineer with thirty years across AWS, Azure, on-premises and hybrid estates: platform engineering, delivery automation and security patching."
   canonicalPath=""
   structuredData={person}
 >
   <div class="home-page">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-content">
-        <h1 class="hero-title" id="hero-title">
-          Platforms, infrastructure and people
-        </h1>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <h1 class="hero-title" id="hero-title">
+            Senior platform and DevOps engineer
+          </h1>
+          <p class="hero-intro">
+            Thirty years across AWS, Azure, on-premises and hybrid estates,
+            including security patching, hardened images and regulated
+            delivery in banking and insurance.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="button button--primary"
+              href={sitePath("contract-work/")}
+              data-ga-event="cta_click"
+              data-ga-destination="contract_work">Hire me</a
+            >
+            <a class="button button--secondary" href={sitePath(contract.cvFile)}
+              >Download CV</a
+            >
+          </div>
+          <ul class="hero-links" aria-label="Contact links">
+            <li><a href={socialLinks.linkedin}>LinkedIn</a></li>
+            <li><a href={socialLinks.bluesky}>Bluesky</a></li>
+          </ul>
+        </div>
         <Image
           class="profile-photo"
           src={profilePhoto}
@@ -58,20 +81,6 @@ const person = {
           loading="eager"
           fetchpriority="high"
         />
-        <p class="hero-intro">
-          Hello, I'm Richard Bown. I'm a hands-on platform architect with
-          30 years experience across banking, insurance and complex enterprise
-          environments. I like to work on hard infrastructure problems across
-          AWS, Azure, on-prem, and hybrid environments. I work on making platforms
-          platform-as-a-product and my work is to reduce cognitive load and address
-          socio-technical architecture. I occasonally write about what works and
-          what doesn't work. I'm a Team Topologies Advocate and contributor to the
-          2nd edition of the book.
-        </p>
-        <ul class="hero-links" aria-label="Contact links">
-          <li><a href={socialLinks.linkedin}>LinkedIn</a></li>
-          <li><a href={socialLinks.bluesky}>Bluesky</a></li>
-        </ul>
       </div>
     </section>
 
@@ -98,19 +107,19 @@ const person = {
         <p class="section-label">Writing</p>
         <h2 id="writing-title">Selected writing</h2>
       </header>
-      <div class="writing-grid">
+      <ul class="writing-list">
         {featuredPosts.map(({ post, readingMinutes }) => (
-          <article class="writing-card">
-            <p class="card-meta">About {readingMinutes} min read</p>
+          <li class="writing-item">
             <h3>
               <a href={sitePath(`${post.id.replace(/\.mdx?$/, "")}/`)}>
                 {post.data.title}
               </a>
             </h3>
-            <p>{post.data.summary}</p>
-          </article>
+            <p class="card-meta">About {readingMinutes} min read</p>
+            <p class="writing-summary">{post.data.summary}</p>
+          </li>
         ))}
-      </div>
+      </ul>
       <a class="all-writing" href={sitePath("writing/")}>All writing →</a>
     </section>
 
@@ -218,11 +227,11 @@ const person = {
       </header>
       <div class="about-short">
         <p>
-          Senior platform architect with 30 years across banking, insurance and
-          complex enterprise environments. I work on platform-as-a-product,
-          cognitive load and socio-technical architecture, and I write about
-          what actually works. Team Topologies Advocate and contributor to the
-          2nd edition.
+          Senior platform and DevOps engineer with 30 years across banking,
+          insurance and complex enterprise environments. I work on
+          platform-as-a-product, cognitive load and socio-technical
+          architecture, and I write about what actually works. Team Topologies
+          Advocate and contributor to the 2nd edition.
         </p>
         <a href={sitePath("about/")}>Full about page</a>
       </div>
