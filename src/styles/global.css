@@ -388,19 +388,13 @@ a.nav-cta:hover {
 }
 
 .writing-grid,
-.ideas-grid,
 .practice-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-2);
 }
 
-.ideas-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
 .writing-card,
-.idea-card,
 .practice-card {
   min-width: 0;
   padding: clamp(1.25rem, 2.5vw, 2rem);
@@ -411,17 +405,11 @@ a.nav-cta:hover {
     color 160ms ease;
 }
 
-.idea-card:last-child {
-  grid-column: 1 / -1;
-}
-
-.writing-card:hover,
-.idea-card:hover {
+.writing-card:hover {
   border-color: var(--accent);
 }
 
-.writing-card h3,
-.idea-card h3 {
+.writing-card h3 {
   margin-bottom: var(--space-1);
 }
 
@@ -430,13 +418,11 @@ a.nav-cta:hover {
   text-decoration: none;
 }
 
-.writing-card h3 a:hover,
-.idea-card a:hover {
+.writing-card h3 a:hover {
   color: var(--accent);
 }
 
 .writing-card p,
-.idea-card p,
 .practice-card p {
   color: var(--muted);
 }
@@ -504,11 +490,6 @@ a.nav-cta:hover {
   display: inline-block;
   margin-top: var(--space-3);
   font-weight: 600;
-}
-
-.idea-card a {
-  color: var(--ink);
-  text-decoration: none;
 }
 
 .talk-list,
@@ -706,10 +687,6 @@ time {
 }
 
 @media (max-width: 900px) {
-  .ideas-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .hero-inner {
     grid-template-columns: 1fr;
   }
@@ -750,10 +727,6 @@ time {
 }
 
 @media (max-width: 520px) {
-  .ideas-grid {
-    grid-template-columns: 1fr;
-  }
-
   .talk-list li {
     align-items: flex-start;
     flex-direction: column;
