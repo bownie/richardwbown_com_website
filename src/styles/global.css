@@ -230,6 +230,12 @@ ol {
   padding: 0.7rem;
 }
 
+/* The grid display above would otherwise keep the panel on screen while the
+   details element is closed. */
+details:not([open]) > .mobile-nav-links {
+  display: none;
+}
+
 main {
   min-height: 65vh;
 }
@@ -387,14 +393,12 @@ a.nav-cta:hover {
   font-size: 1.08rem;
 }
 
-.writing-grid,
 .practice-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-2);
 }
 
-.writing-card,
 .practice-card {
   min-width: 0;
   padding: clamp(1.25rem, 2.5vw, 2rem);
@@ -405,24 +409,6 @@ a.nav-cta:hover {
     color 160ms ease;
 }
 
-.writing-card:hover {
-  border-color: var(--accent);
-}
-
-.writing-card h3 {
-  margin-bottom: var(--space-1);
-}
-
-.writing-card h3 a {
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.writing-card h3 a:hover {
-  color: var(--accent);
-}
-
-.writing-card p,
 .practice-card p {
   color: var(--muted);
 }
@@ -711,10 +697,6 @@ time {
   .mobile-menu {
     position: relative;
     display: block;
-  }
-
-  .writing-grid {
-    grid-template-columns: 1fr;
   }
 
   .about-short {
