@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import profilePhoto from "../assets/richard-bown-profile.jpg";
 import { socialLinks } from "../data/social-links";
+import { contract } from "../data/contract";
 import { sitePath } from "../utils/site-url";
 
 const person = {
@@ -32,7 +33,7 @@ const person = {
     />
     <section aria-labelledby="role-title">
       <h2 id="role-title">Role</h2>
-      <p>Senior platform architect.</p>
+      <p>Senior platform and DevOps engineer.</p>
     </section>
     <section aria-labelledby="focus-title">
       <h2 id="focus-title">Focus areas</h2>
@@ -44,31 +45,24 @@ const person = {
     </section>
     <section aria-labelledby="experience-title">
       <h2 id="experience-title">Experience</h2>
-      <ul class="timeline-list">
-        <li><strong>Rabobank</strong> · Senior DevOps Engineer, 2026–</li>
-        <li>
-          <strong>Geosigns SI / Shell</strong> · Senior DevOps Engineer,
-          2023–2025
-        </li>
-        <li><strong>Carl Zeiss</strong> · Technical Product Owner, 2023</li>
-        <li>
-          <strong>Ahold Delhaize</strong> · Global Product Owner, GitHub,
-          2021–2022
-        </li>
-        <li>
-          <strong>Twinfield / Wolters Kluwer</strong> · Head of Engineering,
-          2019–2021
-        </li>
-        <li>
-          <strong>Nationale-Nederlanden</strong> · DevOps Coach &amp; Product
-          Owner, 2017–2019
-        </li>
-        <li>
-          <strong>Earlier · 1995–2017</strong> · Rabobank, JP Morgan, Swiss Re,
-          Shell, Philips, Bank of Ireland
-        </li>
-      </ul>
-      <h3>Credentials</h3>
+      <p>
+        Thirty years in software and infrastructure, mostly in banking,
+        insurance, payments and large product organisations, in the Netherlands
+        and internationally.
+      </p>
+      <p>
+        Hands-on work across AWS, Azure, on-premises and hybrid estates:
+        platform engineering, Kubernetes, Terraform, delivery automation and
+        security patching in regulated environments. Earlier roles were
+        engineering leadership and product ownership — running engineering
+        across three countries, setting DevOps and developer-tooling standards
+        across a group of operating companies, and coaching teams through
+        delivery change. Names and dates are in the
+        <a href={sitePath(contract.cvFile)}>CV</a>.
+      </p>
+    </section>
+    <section aria-labelledby="credentials-title">
+      <h2 id="credentials-title">Credentials</h2>
       <ul class="timeline-list">
         <li>AWS Certified Solutions Architect (2021)</li>
         <li>Team Topologies Advocate (2023–)</li>
@@ -80,7 +74,7 @@ const person = {
     </section>
     <section aria-labelledby="selected-work-title">
       <h2 id="selected-work-title">Selected work</h2>
-      <p><a href={sitePath("#in-practice")}>In practice</a></p>
+      <p><a href={`${sitePath("")}#in-practice`}>In practice</a></p>
       <p><a href="https://richardbownauthor.com">Novel site</a></p>
     </section>
     <section aria-labelledby="contact-title">

@@ -3,7 +3,6 @@ import frauncesFont from "../assets/fonts/Fraunces-Variable.woff2?url";
 import interFont from "../assets/fonts/Inter-Variable.woff2?url";
 import "../styles/global.css";
 import { googleAnalyticsId } from "../data/analytics";
-import { showTalks, talks } from "../data/talks";
 import { sitePath } from "../utils/site-url";
 
 interface Props {
@@ -30,7 +29,6 @@ const isPreview = site.hostname !== "richardwbown.com";
 const canonical = new URL(sitePath(canonicalPath), site);
 const socialImage = image ? new URL(sitePath(image), site).href : undefined;
 const gaId = isPreview ? undefined : googleAnalyticsId;
-const showTalksNavigation = showTalks && talks.length >= 3;
 ---
 
 <!doctype html>
@@ -106,26 +104,18 @@ const showTalksNavigation = showTalks && talks.length >= 3;
       <div class="header-inner">
         <a class="site-name" href={sitePath("")}>Richard W. Bown</a>
         <nav class="desktop-nav" aria-label="Main navigation">
-          <a href={sitePath("#perspective")}>Perspective</a>
-          <a href={sitePath("#writing")}>Writing</a>
-          <a href={sitePath("#ideas")}>Ideas</a>
-          {showTalksNavigation && <a href={sitePath("#talks")}>Talks</a>}
-          <a href={sitePath("#about")}>About</a>
+          <a href={sitePath("about/")}>About</a>
           <a href={sitePath("work-with-me/")}>Work with me</a>
-          <a href={sitePath("contract-work/")}>Contract work</a>
-          <a href={sitePath("#contact")}>Contact</a>
+          <a href={sitePath("writing/")}>Writing</a>
+          <a class="nav-cta" href={sitePath("contract-work/")}>Hire me</a>
         </nav>
         <details class="mobile-menu">
           <summary>Menu</summary>
           <nav class="mobile-nav-links" aria-label="Mobile navigation">
-            <a href={sitePath("#perspective")}>Perspective</a>
-            <a href={sitePath("#writing")}>Writing</a>
-            <a href={sitePath("#ideas")}>Ideas</a>
-            {showTalksNavigation && <a href={sitePath("#talks")}>Talks</a>}
-            <a href={sitePath("#about")}>About</a>
+            <a href={sitePath("about/")}>About</a>
             <a href={sitePath("work-with-me/")}>Work with me</a>
-            <a href={sitePath("contract-work/")}>Contract work</a>
-            <a href={sitePath("#contact")}>Contact</a>
+            <a href={sitePath("writing/")}>Writing</a>
+            <a class="nav-cta" href={sitePath("contract-work/")}>Hire me</a>
           </nav>
         </details>
       </div>
@@ -134,7 +124,9 @@ const showTalksNavigation = showTalks && talks.length >= 3;
       <slot />
     </main>
     <footer class="site-footer">
-      <p>Richard W. Bown</p>
+      <p>
+        Richard W. Bown · <a href={sitePath("contact/")}>Contact</a>
+      </p>
     </footer>
     <script>
       type Gtag = (
