@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import profilePhoto from "../assets/richard-bown-profile.jpg";
 import { socialLinks } from "../data/social-links";
+import { contract } from "../data/contract";
 import { sitePath } from "../utils/site-url";
 
 const person = {
@@ -41,6 +42,24 @@ const person = {
         <li>Cognitive load</li>
         <li>Socio-technical architecture</li>
       </ul>
+    </section>
+    <section aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <p>
+        Thirty years in software and infrastructure, mostly in banking,
+        insurance, payments and large product organisations, in the Netherlands
+        and internationally.
+      </p>
+      <p>
+        Hands-on work across AWS, Azure, on-premises and hybrid estates:
+        platform engineering, Kubernetes, Terraform, delivery automation and
+        security patching in regulated environments. Earlier roles were
+        engineering leadership and product ownership — running engineering
+        across three countries, setting DevOps and developer-tooling standards
+        across a group of operating companies, and coaching teams through
+        delivery change. Names and dates are in the
+        <a href={sitePath(contract.cvFile)}>CV</a>.
+      </p>
     </section>
     <section aria-labelledby="credentials-title">
       <h2 id="credentials-title">Credentials</h2>
