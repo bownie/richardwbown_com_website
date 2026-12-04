@@ -25,6 +25,7 @@
   --ink: #1d2023;
   --muted: #555b60;
   --accent: #174b6b;
+  --accent-warm: #9c4712;
   --border: #d7d2c8;
   --focus: #8a3d08;
   --serif: Fraunces, Georgia, "Times New Roman", serif;
@@ -57,6 +58,7 @@
     --ink: #f2f0e9;
     --muted: #c1c8cc;
     --accent: #a7d4ee;
+    --accent-warm: #eda76b;
     --border: #41494e;
     --focus: #ffbf80;
   }
@@ -190,7 +192,7 @@ ol {
 
 .desktop-nav a:hover,
 .mobile-nav-links a:hover {
-  color: var(--accent);
+  color: var(--accent-warm);
 }
 
 .mobile-menu {
@@ -379,7 +381,7 @@ a.nav-cta:hover {
 
 .section-label {
   margin-bottom: var(--space-1);
-  color: var(--muted);
+  color: var(--accent-warm);
   font-size: 0.75rem;
   font-weight: 650;
   letter-spacing: 0.14em;
