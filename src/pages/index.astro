@@ -2,7 +2,6 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { contract } from "../data/contract";
-import { ideas } from "../data/ideas";
 import { socialLinks } from "../data/social-links";
 import { talks } from "../data/talks";
 import { sitePath } from "../utils/site-url";
@@ -41,7 +40,7 @@ const person = {
 <BaseLayout
   image="og/page-home.jpg"
   title="Richard W. Bown — Senior Platform and DevOps Engineer"
-  description="Senior platform and DevOps engineer with thirty years across AWS, Azure, on-premises and hybrid estates: platform engineering, delivery automation and security patching."
+  description="Senior platform and DevOps engineer with thirty years in software and infrastructure, hands-on across AWS, Azure, on-premises and hybrid estates: platform engineering, delivery automation and security patching."
   canonicalPath=""
   structuredData={person}
 >
@@ -53,9 +52,10 @@ const person = {
             Senior platform and DevOps engineer
           </h1>
           <p class="hero-intro">
-            Thirty years across AWS, Azure, on-premises and hybrid estates,
-            including security patching, hardened images and regulated
-            delivery in banking and insurance.
+            Thirty years in software and infrastructure, hands-on today across
+            AWS, Azure, on-premises and hybrid estates — including security
+            patching, hardened images and regulated delivery in banking and
+            insurance.
           </p>
           <div class="hero-actions">
             <a
@@ -84,24 +84,6 @@ const person = {
       </div>
     </section>
 
-    <section
-      class="home-section home-section--tinted"
-      id="perspective"
-      aria-labelledby="perspective-title"
-    >
-      <header class="section-heading">
-        <p class="section-label">Point of view</p>
-        <h2 id="perspective-title">Perspective</h2>
-      </header>
-      <div class="perspective-copy">
-        <p>I believe in making platforms the logical choice for teams rather
-          than mandating them.</p>
-        <p>Pick infrastructure by the workload, not because it's the latest
-          trend.</p>
-        <p>The hard problems are rarely technical. It's mainly about communication.</p>
-      </div>
-    </section>
-
     <section class="home-section" id="writing" aria-labelledby="writing-title">
       <header class="section-heading">
         <p class="section-label">Writing</p>
@@ -124,31 +106,6 @@ const person = {
     </section>
 
     <section
-      class="home-section home-section--tinted"
-      id="ideas"
-      aria-labelledby="ideas-title"
-    >
-      <header class="section-heading">
-        <p class="section-label">Ideas</p>
-        <h2 id="ideas-title">Ideas</h2>
-      </header>
-      <div class="ideas-grid">
-        {ideas.map((idea) => (
-          <article class="idea-card">
-            <h3>
-              {idea.relatedPost ? (
-                <a href={sitePath(`${idea.relatedPost}/`)}>{idea.title}</a>
-              ) : (
-                idea.title
-              )}
-            </h3>
-            <p>{idea.summary}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <section
       class="home-section"
       id="in-practice"
       aria-labelledby="practice-title"
@@ -159,7 +116,7 @@ const person = {
       </header>
       <div class="practice-grid">
         <article class="practice-card">
-          <p class="card-meta">Twinfield / Wolters Kluwer · 2019–2021</p>
+          <p class="card-meta">Head of Engineering · 2019–2021</p>
           <p>
             Led engineering across NL, Kyiv and Pune (~100 developers, ~$5m
             budget); implemented SOC2 controls leading to ISAE3402
@@ -168,7 +125,7 @@ const person = {
           </p>
         </article>
         <article class="practice-card">
-          <p class="card-meta">Ahold Delhaize · 2021–2022</p>
+          <p class="card-meta">Global Product Owner, GitHub · 2021–2022</p>
           <p>
             Global product owner for GitHub; defined DevOps and developer-tooling
             standards across operating companies and was central contact for
@@ -228,10 +185,10 @@ const person = {
       <div class="about-short">
         <p>
           Senior platform and DevOps engineer with 30 years across banking,
-          insurance and complex enterprise environments. I work on
-          platform-as-a-product, cognitive load and socio-technical
-          architecture, and I write about what actually works. Team Topologies
-          Advocate and contributor to the 2nd edition.
+          insurance and complex enterprise environments: AWS and Azure
+          platforms, Kubernetes, delivery automation and security patching. I
+          also write about platform-as-a-product and engineering teams, and
+          about what actually holds up in practice.
         </p>
         <a href={sitePath("about/")}>Full about page</a>
       </div>
