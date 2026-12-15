@@ -1,7 +1,6 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { contract } from "../data/contract";
 import { socialLinks } from "../data/social-links";
 import { talks } from "../data/talks";
 import { sitePath } from "../utils/site-url";
@@ -63,9 +62,6 @@ const person = {
               href={sitePath("#contact")}
               data-ga-event="cta_click"
               data-ga-destination="#contact">Hire me</a
-            >
-            <a class="button button--secondary" href={sitePath(contract.cvFile)}
-              >Download CV</a
             >
           </div>
           <ul class="hero-links" aria-label="Contact links">
