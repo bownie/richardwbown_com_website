@@ -15,7 +15,9 @@
 /can-software-engineers-fix-the-world-podcast-with-gene-kim/ /talks/ 301
 /category/ /writing/ 301
 /consulting-offerings/ /work-with-me/ 301
-/contact-me/ /contact/ 301
+/contact-me/ /#contact 301
+/contact/ /#contact 301
+/contract-work/ /#contact 301
 /ddd-refactoring-and-legacy-code/ /do-bounded-contexts-and-domain-driven-design-even-matter/ 301
 /defining-the-bounded-context-is-the-key-to-flow/ /do-bounded-contexts-and-domain-driven-design-even-matter/ 301
 /do-you-need-to-build-an-internal-developer-platform/ /how-to-build-a-successful-platform-team/ 301

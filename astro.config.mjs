@@ -26,7 +26,9 @@ export const redirectDestinations = {
     "/do-bounded-contexts-and-domain-driven-design-even-matter/",
   "/monitoring-azure-devops-build-pipelines-with-prometheus/":
     "/monitoring-azure-devops-build-pipelines-with-prometheus-and-grafana/",
-  "/contact-me/": "/contact/",
+  "/contact/": "/#contact",
+  "/contact-me/": "/#contact",
+  "/contract-work/": "/#contact",
   // Old landing page for the novel; it canonicalised to the book site already.
   "/human-software/": "https://humansoftwarebook.com/",
   "/consulting-offerings/": "/work-with-me/",

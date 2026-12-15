@@ -96,6 +96,6 @@ The Loving Legacy page links to the show on Apple Podcasts and Spotify but does 
 
 No redirects were found for the six additional post URLs; no redirect rules needed removal.
 
-The `/contact/` row in `redirects.csv` records the requested identity mapping with status 200; it is not emitted as a redirect because redirecting a URL to itself would loop. Astro's static redirect configuration handles the base `/author/`, `/tag/`, and `/category/` paths. Their arbitrary subpaths are handled by the host-level `_redirects` file; Astro cannot collapse dynamic redirect parameters to one fixed destination in static config.
+The deleted `/contact/` page and legacy `/contact-me/` path both redirect to the home page's contact section (`/#contact`). Astro's static redirect configuration handles the base `/author/`, `/tag/`, and `/category/` paths. Their arbitrary subpaths are handled by the host-level `_redirects` file; Astro cannot collapse dynamic redirect parameters to one fixed destination in static config.
 
 ## MOVED_CONTENT

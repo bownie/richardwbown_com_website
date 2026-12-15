@@ -47,7 +47,6 @@ const posts = readdirSync(join(root, "src/content/posts"))
 const staticPages = [
   "/",
   "/about/",
-  "/contact/",
   "/work-with-me/",
   "/writing/",
   "/talks/"
