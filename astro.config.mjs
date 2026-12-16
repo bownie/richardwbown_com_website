@@ -29,36 +29,39 @@ export const redirectDestinations = {
   "/contact/": "/#contact",
   "/contact-me/": "/#contact",
   "/contract-work/": "/#contact",
+  "/about/": "/#contact",
+  "/work-with-me/": "/#contact",
+  "/talks/": "/#contact",
   // Old landing page for the novel; it canonicalised to the book site already.
   "/human-software/": "https://humansoftwarebook.com/",
-  "/consulting-offerings/": "/work-with-me/",
+  "/consulting-offerings/": "/#contact",
   "/blog/": "/writing/",
   "/archive/": "/writing/",
   "/author/": "/writing/",
   "/tag/": "/writing/",
   "/category/": "/writing/",
-  "/se-radio-podcast-the-differences-between-devops-vs-sre/": "/talks/",
+  "/se-radio-podcast-the-differences-between-devops-vs-sre/": "/#contact",
   "/lovin-legacy-podcast-the-business-of-legacy-making-software-change-successful/":
-    "/talks/",
+    "/#contact",
   "/lovin-legacy-podcast-jonathan-hall-devops-go-and-continuous-delivery-in-reverse/":
-    "/talks/",
-  "/loving-legacy-podcast/": "/talks/",
-  "/podcast-how-does-legacy-and-tech-debt-appear/": "/talks/",
+    "/#contact",
+  "/loving-legacy-podcast/": "/#contact",
+  "/podcast-how-does-legacy-and-tech-debt-appear/": "/#contact",
   "/software-delivery-club-pod-getting-your-evenings-and-weekends-back/":
-    "/talks/",
-  "/software-delivery-club-pod-between-product-and-engineering/": "/talks/",
-  "/can-software-engineers-fix-the-world-podcast-with-gene-kim/": "/talks/",
-  "/bryan-finster-continuous-delivery-no-nonsense-podcast/": "/talks/",
-  "/podcast-making-it-software-more-sustainable-with-tom-kennes/": "/talks/",
+    "/#contact",
+  "/software-delivery-club-pod-between-product-and-engineering/": "/#contact",
+  "/can-software-engineers-fix-the-world-podcast-with-gene-kim/": "/#contact",
+  "/bryan-finster-continuous-delivery-no-nonsense-podcast/": "/#contact",
+  "/podcast-making-it-software-more-sustainable-with-tom-kennes/": "/#contact",
   "/observability-engineering-and-customer-needs-with-stephen-townsend/":
-    "/talks/",
+    "/#contact",
     "/we-are-developers-world-congress-2023/":
-    "/talks/",
+    "/#contact",
   "/loving-legacy-podcast/human-software-how-we-treat-each-other-at-work/":
-    "/talks/",
+    "/#contact",
   "/loving-legacy-podcast/a-manifesto-for-better-software-delivery/":
-    "/talks/",
-  "/podcast-a-manifesto-for-better-software-delivery/": "/talks/",
+    "/#contact",
+  "/podcast-a-manifesto-for-better-software-delivery/": "/#contact",
   "/ddd-refactoring-and-legacy-code/":
     "/do-bounded-contexts-and-domain-driven-design-even-matter/",
   "/how-to-tackle-a-legacy-codebase/":
