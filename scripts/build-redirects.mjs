@@ -41,9 +41,7 @@ const header = [
   "#",
   "# Cloudflare Workers/Pages and Netlify read this file and answer with real",
   "# 301s. GitHub Pages ignores it; the Pages build gets its redirects from the",
-  "# same maps, emitted as meta-refresh pages instead.",
-  "#",
-  "# /work-with-me/ is deliberately absent: it is a real page, not a redirect."
+  "# same maps, emitted as meta-refresh pages instead."
 ].join("\n");
 
 const body = rules.map(([from, to]) => `${from} ${to} 301`).join("\n");
