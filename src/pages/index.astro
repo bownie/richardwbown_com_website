@@ -47,16 +47,17 @@ const person = {
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-inner">
         <div class="hero-content">
-          <p class="hero-kicker">Software, systems, and the people behind them</p>
-          <h1 class="hero-title" id="hero-title">
-            Richard W. Bown
-          </h1>
+
           <p class="hero-intro">
-            I’m a platform architect and engineer. For thirty years, I’ve worked
-            with teams building and running software — from cloud platforms to
-            private infrastructure and high-performance computing. I’m interested
-            in systems that stay dependable, and in the people who have to live
-            with them.
+            Hello. My name is Richard Bown. I’m a platform architect and engineer. For thirty years,
+            I’ve worked in and with teams building and running software — from cloud platforms to
+            private infrastructure and high-performance computing. I specialise in DevOps tooling,
+            platform architecture and building internal systems that teams actually want to use.
+          </p>
+          <p class="hero-intro">
+            My background is electronic and software engineering and development and product design.
+            I've worked in banking, insurance, for SaaS companies, product companies, energy and
+            usually always in complex, mixed estate enterprise environments.
           </p>
         </div>
         <Image
@@ -73,7 +74,6 @@ const person = {
     <section class="home-section" id="writing" aria-labelledby="writing-title">
       <header class="section-heading">
         <p class="section-label">Writing</p>
-        <h2 id="writing-title">Selected writing</h2>
       </header>
       <ul class="writing-list">
         {featuredPosts.map(({ post, readingMinutes }) => (
@@ -98,7 +98,6 @@ const person = {
     >
       <header class="section-heading">
         <p class="section-label">Selected work</p>
-        <h2 id="practice-title">In practice</h2>
       </header>
       <div class="practice-grid">
         <article class="practice-card">
@@ -144,7 +143,6 @@ const person = {
       >
         <header class="section-heading">
           <p class="section-label">Talks &amp; podcasts</p>
-          <h2 id="talks-title">Public appearances</h2>
         </header>
         <ul class="talk-list">
           {talks.map((talk) => (
@@ -171,24 +169,6 @@ const person = {
       </section>
     )}
 
-    <section
-      class="home-section home-section--tinted"
-      id="about"
-      aria-labelledby="about-title"
-    >
-      <header class="section-heading">
-        <p class="section-label">A little more</p>
-        <h2 id="about-title">What I value in the work</h2>
-      </header>
-      <div class="about-short">
-        <p>
-          My work has taken me through banking, insurance and complex enterprise
-          environments. Across all of them, the challenge I find most interesting
-          is making complicated systems understandable and useful for the people
-          who build them, and the people who rely on them.
-        </p>
-      </div>
-    </section>
 
     <section
       class="home-section home-section--tinted contact-section"
@@ -197,11 +177,9 @@ const person = {
     >
       <header class="section-heading">
         <p class="section-label">Contact</p>
-        <h2 id="contact-title">A conversation, if useful</h2>
       </header>
       <p class="perspective-copy">
-        For a question or a thoughtful exchange, you can find me on either
-        network.
+        For a question or a thoughtful exchange, you can find me in a couple of places.
       </p>
       <ul class="contact-links">
         <li><a href={socialLinks.linkedin}>LinkedIn</a></li>
