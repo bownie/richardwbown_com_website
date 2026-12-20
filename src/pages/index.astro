@@ -47,27 +47,18 @@ const person = {
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-inner">
         <div class="hero-content">
-          <h1 class="hero-title" id="hero-title">
-            Platform and Systems Architecture and Engineering
-          </h1>
+
           <p class="hero-intro">
-            Thirty years in software development, DevOps and infrastructure.
-            Hands-on across AWS, Azure, private cloud, HPC and hybrid estates.
-            My work is design of platforms, DevOps, automation, infrastructure as code,
-            pipelines — with security and reliability foremost.
+            Hello. My name is Richard Bown. I’m a platform architect and engineer. For thirty years,
+            I’ve worked in and with teams building and running software — from cloud platforms to
+            private infrastructure and high-performance computing. I specialise in DevOps tooling,
+            platform architecture and building internal systems that teams actually want to use.
           </p>
-          <div class="hero-actions">
-            <a
-              class="button button--primary"
-              href={sitePath("#contact")}
-              data-ga-event="cta_click"
-              data-ga-destination="#contact">Hire me</a
-            >
-          </div>
-          <ul class="hero-links" aria-label="Contact links">
-            <li><a href={socialLinks.linkedin}>LinkedIn</a></li>
-            <li><a href={socialLinks.bluesky}>Bluesky</a></li>
-          </ul>
+          <p class="hero-intro">
+            My background is electronic and software engineering and development and product design.
+            I've worked in banking, insurance, for SaaS companies, product companies, energy and
+            usually always in complex, mixed estate enterprise environments.
+          </p>
         </div>
         <Image
           class="profile-photo"
@@ -83,7 +74,6 @@ const person = {
     <section class="home-section" id="writing" aria-labelledby="writing-title">
       <header class="section-heading">
         <p class="section-label">Writing</p>
-        <h2 id="writing-title">Selected writing</h2>
       </header>
       <ul class="writing-list">
         {featuredPosts.map(({ post, readingMinutes }) => (
@@ -108,7 +98,6 @@ const person = {
     >
       <header class="section-heading">
         <p class="section-label">Selected work</p>
-        <h2 id="practice-title">In practice</h2>
       </header>
       <div class="practice-grid">
         <article class="practice-card">
@@ -154,7 +143,6 @@ const person = {
       >
         <header class="section-heading">
           <p class="section-label">Talks &amp; podcasts</p>
-          <h2 id="talks-title">Public appearances</h2>
         </header>
         <ul class="talk-list">
           {talks.map((talk) => (
@@ -181,25 +169,6 @@ const person = {
       </section>
     )}
 
-    <section
-      class="home-section home-section--tinted"
-      id="about"
-      aria-labelledby="about-title"
-    >
-      <header class="section-heading">
-        <p class="section-label">Profile</p>
-        <h2 id="about-title">About</h2>
-      </header>
-      <div class="about-short">
-        <p>
-          Senior platform architect with 30 years across banking,
-          insurance and complex enterprise environments: DevOps tooling,
-          infrastructure as code, Kubernetes and delivery automation, with
-          security built-in. I also write about platform-as-a-product and
-          engineering teams.
-        </p>
-      </div>
-    </section>
 
     <section
       class="home-section home-section--tinted contact-section"
@@ -208,9 +177,10 @@ const person = {
     >
       <header class="section-heading">
         <p class="section-label">Contact</p>
-        <h2 id="contact-title">Get in touch</h2>
       </header>
-      <p class="perspective-copy">If you’re working on platform strategy and rollout, I’m happy to talk.</p>
+      <p class="perspective-copy">
+        For a question or a thoughtful exchange, you can find me in a couple of places.
+      </p>
       <ul class="contact-links">
         <li><a href={socialLinks.linkedin}>LinkedIn</a></li>
         <li><a href={socialLinks.bluesky}>Bluesky</a></li>
