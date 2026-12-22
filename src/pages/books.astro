@@ -1,0 +1,66 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import humanSoftwareCover from "../assets/books/human-software-cover-480.jpg";
+import oneMoreIslandCover from "../assets/books/one-more-island-cover-v2.6.jpg";
+---
+
+<BaseLayout
+  title="Books — Richard W. Bown"
+  description="Discover the novels of Richard W. Bown: Human Software and One More Island."
+  canonicalPath="books/"
+>
+  <div class="books-layout">
+    <h1>Books</h1>
+    <p class="books-intro">
+      Alongside my writing about software and engineering, I write fiction. My
+      books have a dedicated home at{" "}
+      <a href="https://richardwbownauthor.com/">Richard W. Bown Author</a>,
+      where you can find more about my writing.
+    </p>
+
+    <div class="book-grid">
+      <article class="book-card">
+        <Image
+          class="book-cover"
+          src={humanSoftwareCover}
+          alt="Cover of Human Software by Richard W. Bown"
+          width={300}
+        />
+        <div class="book-details">
+          <p class="section-label">A novel</p>
+          <h2>Human Software</h2>
+          <p>
+            In the Kentish port town of Sandport, an exhausted on-call engineer
+            and a new American executive face competing ideas of progress as
+            technology reshapes their work and community.
+          </p>
+          <a class="book-link" href="https://humansoftwarebook.com/">
+            Discover Human Software →
+          </a>
+        </div>
+      </article>
+
+      <article class="book-card">
+        <Image
+          class="book-cover"
+          src={oneMoreIslandCover}
+          alt="Cover of One More Island by Richard W. Bown"
+          width={300}
+        />
+        <div class="book-details">
+          <p class="section-label">A novel</p>
+          <h2>One More Island</h2>
+          <p>
+            Peter Watchett came back to Sandport for a quiet life on his boat.
+            When his estranged brother returns, Peter must face the past and
+            decide whether a different future is still possible.
+          </p>
+          <a class="book-link" href="https://onemoreislandbook.com/">
+            Discover One More Island →
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</BaseLayout>
