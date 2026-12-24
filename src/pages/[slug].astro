@@ -4,7 +4,7 @@ import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import profilePhoto from "../assets/richard-bown-profile.jpg";
 import { sitePath } from "../utils/site-url";
-import { ogImageSizes } from "../data/og-image-sizes";
+import { postImageSize } from "../data/post-image-size";
 
 export async function getStaticPaths() {
   const posts = await getCollection("posts");
@@ -16,7 +16,8 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const heroSize = post.data.image ? ogImageSizes[post.data.image] : undefined;
+const heroSize = post.data.image ? postImageSize : undefined;
+const socialImage = post.data.ogImage ?? post.data.image;
 const canonicalPath = `${post.id.replace(/\.mdx?$/, "")}/`;
 const canonicalUrl = new URL(sitePath(canonicalPath), Astro.site).href;
 const modified = post.data.updated ?? post.data.date;
@@ -32,8 +33,8 @@ const article = {
     name: "Richard W. Bown"
   },
   mainEntityOfPage: canonicalUrl,
-  ...(post.data.image
-    ? { image: new URL(sitePath(post.data.image), Astro.site).href }
+  ...(socialImage
+    ? { image: new URL(sitePath(socialImage), Astro.site).href }
     : {})
 };
 ---
@@ -44,7 +45,7 @@ const article = {
   canonicalPath={canonicalPath}
   ogType="article"
   publishedTime={post.data.date.toISOString()}
-  image={post.data.image}
+  image={socialImage}
   structuredData={article}
 >
   <article class="reading-layout">
