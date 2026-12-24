@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { socialLinks } from "../data/social-links";
-import { ogImageSizes } from "../data/og-image-sizes";
+import { postImageSize } from "../data/post-image-size";
 import { sitePath } from "../utils/site-url";
 
 const posts = (await getCollection("posts"))
@@ -16,7 +16,7 @@ const postPath = (post: (typeof posts)[number]) =>
 const postPreview = (post: (typeof posts)[number]) => {
   const image = post.data.image;
   if (!image) return undefined;
-  return { src: sitePath(image), ...ogImageSizes[image] };
+  return { src: sitePath(image), ...postImageSize };
 };
 const latestPreview = latestPost ? postPreview(latestPost) : undefined;
 const recentPostsWithPreviews = recentPosts
