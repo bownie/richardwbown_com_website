@@ -718,12 +718,32 @@ time {
   background: var(--surface);
 }
 
+.post-cta--services {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.post-cta-headshot {
+  flex: 0 0 auto;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .about-work-cta {
   max-width: var(--reading-width);
   margin: 0 auto;
 }
 
 .post-cta h2 {
+  margin-block: 0 var(--space-1);
+  font-size: 1.4rem;
+}
+
+.post-cta h3 {
   margin-block: 0 var(--space-1);
   font-size: 1.4rem;
 }

@@ -17,6 +17,7 @@ const posts = defineCollection({
         "People & teams"
       ])
       .optional(),
+    tags: z.array(z.string()).optional(),
     // Kept out of the writing index, homepage and RSS feed, but still built and
     // listed in the sitemap so the old WordPress URL keeps ranking.
     unlisted: z.boolean().optional(),

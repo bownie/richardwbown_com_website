@@ -53,5 +53,6 @@ export const ogImageSizes: Record<string, { width: number; height: number }> = {
   "og/why-did-i-write-a-novel-about-it-and-software-engineering.jpg": { width: 1800, height: 1800 },
   "og/why-does-the-tech-world-always-appear-as-dystopia-utopia-or-a-joke.jpg": { width: 1068, height: 1068 },
   "og/why-the-data-centre-fight-isnt-really-about-ai.jpg": { width: 2000, height: 1939 },
-  "og/why-your-colleagues-arent-your-friends.jpg": { width: 1800, height: 1800 }
+  "og/why-your-colleagues-arent-your-friends.jpg": { width: 1800, height: 1800 },
+  "og/youre-not-doing-devops-right.png": { width: 1052, height: 1052 }
 };
