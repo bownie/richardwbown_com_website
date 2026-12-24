@@ -29,7 +29,6 @@ export const redirectDestinations = {
   "/contact/": "/#contact",
   "/contact-me/": "/#contact",
   "/contract-work/": "/#contact",
-  "/about/": "/#contact",
   "/work-with-me/": "/#contact",
   "/talks/": "/#contact",
   // Old landing page for the novel; it canonicalised to the book site already.

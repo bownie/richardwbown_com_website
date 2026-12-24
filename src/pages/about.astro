@@ -1,0 +1,138 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import profilePhoto from "../assets/richard-bown-profile.jpg";
+import { talks } from "../data/talks";
+import { sitePath } from "../utils/site-url";
+---
+
+<BaseLayout
+  image="og/page-about.jpg"
+  title="About Richard W. Bown"
+  description="About Richard Bown, a platform architect with thirty years of experience building and running software systems for enterprises."
+  canonicalPath="about/"
+>
+  <article class="about-layout">
+    <div>
+      <h1>About</h1>
+      <p>
+        Hello. My name is Richard Bown. I’m a platform architect and engineer. For thirty years,
+        I’ve worked in and with teams building and running software — from cloud platforms to
+        private infrastructure and high-performance computing. I specialise in DevOps tooling,
+        platform architecture and building internal systems that provide teams.
+      </p>
+      <p>
+        My background is electronic and software engineering and development and product design.
+        I've worked in banking, insurance, for SaaS companies, energy and product companies and
+        many more. Always in complex, mixed-estate enterprise environments where the challenge
+        is to make software delivery faster, safer and more reliable.
+      </p>
+    </div>
+    <Image
+      class="profile-photo"
+      src={profilePhoto}
+      alt="Richard Bown smiling outdoors on a London rooftop."
+      width={640}
+      loading="eager"
+      fetchpriority="high"
+    />
+  </article>
+
+  <section
+    class="home-section"
+    id="in-practice"
+    aria-labelledby="practice-title"
+  >
+    <header class="section-heading">
+      <p class="section-label">Experience</p>
+      <h2 id="practice-title">Selected Work</h2>
+    </header>
+    <div class="practice-grid">
+      <article class="practice-card">
+        <p class="card-meta">Head of Engineering</p>
+        <p>
+          Led engineering across three global locations (~100 developers, ~$5m
+          budget); implemented SOC2 controls leading to ISAE3402
+          accreditation; started the Kubernetes/microservices modernisation
+          of a 20-year-old SaaS platform.
+        </p>
+      </article>
+      <article class="practice-card">
+        <p class="card-meta">DevOps Platform Product Owner</p>
+        <p>
+          Built and ran a product-led, self-service platform with an international DevOps tooling
+          team across two European locations responsible for artifact management, CI/CD tooling,
+          static code analysis.
+        </p>
+      </article>
+      <article class="practice-card">
+        <p class="card-meta">Global Product Owner, GitHub</p>
+        <p>
+          Global product owner for GitHub; defined DevOps and developer-tooling
+          standards across operating companies and was central contact for
+          the rollout to 2,500+ developers.
+        </p>
+      </article>
+      <article class="practice-card">
+        <p class="card-meta">Senior DevOps Engineer</p>
+        <p>
+          Working within teams to build and maintain secure, scalable infrastructure
+          using terraform, ansible, packer, CDK, bicep/ARM across Azure, AWS, on-premise
+          and HPC.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  {talks.length >= 3 && (
+    <section class="home-section" id="talks" aria-labelledby="talks-title">
+      <header class="section-heading">
+        <p class="section-label">On stage and in conversation</p>
+        <h2 id="talks-title">Talks &amp; Podcasts</h2>
+      </header>
+      <ul class="talk-list">
+        {talks.map((talk) => (
+          <li>
+            <h3>
+              {talk.url && talk.title ? (
+                <a href={talk.url}>{talk.title}</a>
+              ) : (
+                talk.show
+              )}
+            </h3>
+            {(talk.date || talk.title) && (
+              <p class="talk-meta">
+                {talk.show}
+                {talk.date && ` · ${talk.date}`}
+                {talk.role === "guest" && " · Podcast guest"}
+                {talk.role === "speaker" && " · Speaker"}
+                {talk.role === "host" && " · Podcast host"}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="home-section" aria-labelledby="about-work-title">
+    <aside class="post-cta about-work-cta">
+      <p class="section-label">Work with me</p>
+      <h2 id="about-work-title">Contract work, or advisory work</h2>
+      <p>
+        I take interim contracts as a senior DevOps or platform engineer, and
+        I advise on platform strategy, developer experience and engineering
+        culture.
+      </p>
+      <p class="post-cta-link">
+        <a
+          href={sitePath("#contact")}
+          data-ga-event="cta_click"
+          data-ga-destination="#contact"
+        >
+          Get in touch →
+        </a>
+      </p>
+    </aside>
+  </section>
+</BaseLayout>
