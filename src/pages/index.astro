@@ -2,32 +2,26 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { socialLinks } from "../data/social-links";
-import { talks } from "../data/talks";
+import { ogImageSizes } from "../data/og-image-sizes";
 import { sitePath } from "../utils/site-url";
-import { Image } from "astro:assets";
-import profilePhoto from "../assets/richard-bown-profile.jpg";
 
-const posts = await getCollection("posts");
-const postsBySlug = new Map(
-  posts.map((post) => [post.id.replace(/\.mdx?$/, ""), post])
-);
-const featuredPosts = [
-  "residues-time-change-and-uncertainty-in-software-architecture-barry-oreilly",
-  "susanne-kaiser-architecture-for-flow",
-  "what-you-need-to-know-before-running-a-backstage-proof-of-concept",
-  "do-bounded-contexts-and-domain-driven-design-even-matter",
-  "legacy-systems-and-the-cost-of-hidden-technical-debt"
-]
-  .map((slug) => postsBySlug.get(slug))
-  .filter((post) => post !== undefined)
-  .map((post) => ({
-    post,
-    readingMinutes: Math.max(
-      1,
-      Math.ceil((post.body?.trim().split(/\s+/).length ?? 0) / 220)
-    )
-  }));
-const talksSectionVisible = talks.length >= 3;
+const posts = (await getCollection("posts"))
+  .filter((post) => !post.data.unlisted)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const [latestPost, ...recentPosts] = posts;
+const readingMinutes = (post: (typeof posts)[number]) =>
+  Math.max(1, Math.ceil((post.body?.trim().split(/\s+/).length ?? 0) / 220));
+const postPath = (post: (typeof posts)[number]) =>
+  sitePath(`${post.id.replace(/\.mdx?$/, "")}/`);
+const postPreview = (post: (typeof posts)[number]) => {
+  const image = post.data.image;
+  if (!image) return undefined;
+  return { src: sitePath(image), ...ogImageSizes[image] };
+};
+const latestPreview = latestPost ? postPreview(latestPost) : undefined;
+const recentPostsWithPreviews = recentPosts
+  .slice(0, 4)
+  .map((post) => ({ post, preview: postPreview(post) }));
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -38,137 +32,93 @@ const person = {
 
 <BaseLayout
   image="og/page-home.jpg"
-  title="Richard W. Bown — Platform Architecture and DevOps Engineering"
-  description="Platform architecture and DevOps Engineering: infrastructure as code, automation and security."
+  title="Platform Architecture and DevOps Engineering Done Right"
+  description="The latest writing from Richard W. Bown on software architecture, platform engineering, and delivery."
   canonicalPath=""
   structuredData={person}
 >
   <div class="home-page">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-inner">
-        <div class="hero-content">
-
-          <p class="hero-intro">
-            Hello. My name is Richard Bown. I’m a platform architect and engineer. For thirty years,
-            I’ve worked in and with teams building and running software — from cloud platforms to
-            private infrastructure and high-performance computing. I specialise in DevOps tooling,
-            platform architecture and building internal systems that teams actually want to use.
-          </p>
-          <p class="hero-intro">
-            My background is electronic and software engineering and development and product design.
-            I've worked in banking, insurance, for SaaS companies, product companies, energy and
-            usually always in complex, mixed estate enterprise environments.
-          </p>
-        </div>
-        <Image
-          class="profile-photo"
-          src={profilePhoto}
-          alt="Richard Bown smiling outdoors in front of a brick wall."
-          width={640}
-          loading="eager"
-          fetchpriority="high"
-        />
-      </div>
-    </section>
-
-    <section class="home-section" id="writing" aria-labelledby="writing-title">
-      <header class="section-heading">
-        <p class="section-label">Writing</p>
-      </header>
-      <ul class="writing-list">
-        {featuredPosts.map(({ post, readingMinutes }) => (
-          <li class="writing-item">
-            <h3>
-              <a href={sitePath(`${post.id.replace(/\.mdx?$/, "")}/`)}>
-                {post.data.title}
+    <section class="home-section home-writing" id="writing" aria-label="Latest writing">
+      {latestPost && (
+        <article class="featured-post">
+          <div class="featured-post-copy">
+            <p class="section-label">Latest Writing</p>
+            <p class="home-post-meta">
+              <time datetime={latestPost.data.date.toISOString()}>
+                {latestPost.data.date.toLocaleDateString("en-GB", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                  timeZone: "UTC"
+                })}
+              </time>
+              {latestPost.data.category && (
+                <span class="post-category">{latestPost.data.category}</span>
+              )}
+              <span>About {readingMinutes(latestPost)} min read</span>
+            </p>
+            <h1>
+              <a href={postPath(latestPost)}>{latestPost.data.title}</a>
+            </h1>
+            <p class="featured-summary">{latestPost.data.summary}</p>
+            <a class="featured-read-more" href={postPath(latestPost)}>Read article →</a>
+          </div>
+          {latestPreview && (
+            <a
+              class="featured-preview"
+              href={postPath(latestPost)}
+              aria-label={`Read ${latestPost.data.title}`}
+            >
+              <img
+                src={latestPreview.src}
+                width={latestPreview.width}
+                height={latestPreview.height}
+                alt=""
+                loading="eager"
+                fetchpriority="high"
+              />
+            </a>
+          )}
+        </article>
+      )}
+      <ul class="recent-post-grid">
+        {recentPostsWithPreviews.map(({ post, preview }) => (
+          <li class="recent-post-card">
+            {preview && (
+              <a
+                class="recent-post-preview"
+                href={postPath(post)}
+                aria-label={`Read ${post.data.title}`}
+              >
+                <img
+                  src={preview.src}
+                  width={preview.width}
+                  height={preview.height}
+                  alt=""
+                  loading="lazy"
+                />
               </a>
-            </h3>
-            <p class="card-meta">About {readingMinutes} min read</p>
-            <p class="writing-summary">{post.data.summary}</p>
+            )}
+            <p class="home-post-meta">
+              <time datetime={post.data.date.toISOString()}>
+                {post.data.date.toLocaleDateString("en-GB", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                  timeZone: "UTC"
+                })}
+              </time>
+              {post.data.category && (
+                <span class="post-category">{post.data.category}</span>
+              )}
+            </p>
+            <h2><a href={postPath(post)}>{post.data.title}</a></h2>
+            <p>{post.data.summary}</p>
           </li>
         ))}
       </ul>
       <a class="all-writing" href={sitePath("writing/")}>All writing →</a>
     </section>
-
-    <section
-      class="home-section"
-      id="in-practice"
-      aria-labelledby="practice-title"
-    >
-      <header class="section-heading">
-        <p class="section-label">Selected work</p>
-      </header>
-      <div class="practice-grid">
-        <article class="practice-card">
-          <p class="card-meta">Head of Engineering</p>
-          <p>
-            Led engineering across three global locations (~100 developers, ~$5m
-            budget); implemented SOC2 controls leading to ISAE3402
-            accreditation; started the Kubernetes/microservices modernisation
-            of a 20-year-old SaaS platform.
-          </p>
-        </article>
-        <article class="practice-card">
-          <p class="card-meta">DevOps Platform Product Owner</p>
-          <p>
-            Built and ran a product-led, self-service platform with an international DevOps tooling
-            team across two European locations responsible for artifact management, CI/CD tooling,
-            static code analysis.
-          </p>
-        </article>
-        <article class="practice-card">
-          <p class="card-meta">Global Product Owner, GitHub</p>
-          <p>
-            Global product owner for GitHub; defined DevOps and developer-tooling
-            standards across operating companies and was central contact for
-            the rollout to 2,500+ developers.
-          </p>
-        </article>
-        <article class="practice-card">
-          <p class="card-meta">Senior DevOps Engineer</p>
-          <p>
-            Working within teams to build and maintain secure, scalable infrastructure
-            using terraform, ansible, packer, CDK, bicep/ARM across Azure, AWS, on-premise
-            and HPC.</p>
-        </article>
-      </div>
-    </section>
-
-    {talksSectionVisible && (
-      <section
-        class="home-section"
-        id="talks"
-        aria-labelledby="talks-title"
-      >
-        <header class="section-heading">
-          <p class="section-label">Talks &amp; podcasts</p>
-        </header>
-        <ul class="talk-list">
-          {talks.map((talk) => (
-            <li>
-              <h3>
-                {talk.url && talk.title ? (
-                  <a href={talk.url}>{talk.title}</a>
-                ) : (
-                  talk.show
-                )}
-              </h3>
-              {(talk.date || talk.title) && (
-                <p class="talk-meta">
-                  {talk.show}
-                  {talk.date && ` · ${talk.date}`}
-                  {talk.role === "guest" && " · Podcast guest"}
-                  {talk.role === "speaker" && " · Speaker"}
-                  {talk.role === "host" && " · Podcast host"}
-                </p>
-              )}
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
-
 
     <section
       class="home-section home-section--tinted contact-section"

@@ -87,7 +87,7 @@ const article = {
     <div class="post-content">
       <Content />
     </div>
-    {post.data.callout === "fiction" ? (
+    {post.data.callout === "fiction" && (
       <aside class="post-cta" aria-labelledby="post-cta-title">
         <p class="section-label">Fiction</p>
         <h2 id="post-cta-title">More like this</h2>
@@ -102,25 +102,6 @@ const article = {
             data-ga-destination="richardbownauthor"
           >
             richardbownauthor.com →
-          </a>
-        </p>
-      </aside>
-    ) : (
-      <aside class="post-cta" aria-labelledby="post-cta-title">
-        <p class="section-label">Work with me</p>
-        <h2 id="post-cta-title">Contract work, or advisory work</h2>
-        <p>
-          I take interim contracts as a senior DevOps or platform engineer, and
-          I advise on platform strategy, developer experience and engineering
-          culture.
-        </p>
-        <p class="post-cta-link">
-          <a
-            href={sitePath("#contact")}
-            data-ga-event="cta_click"
-            data-ga-destination="#contact"
-          >
-            Get in touch →
           </a>
         </p>
       </aside>

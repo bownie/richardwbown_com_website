@@ -5,7 +5,6 @@
 # 301s. GitHub Pages ignores it; the Pages build gets its redirects from the
 # same maps, emitted as meta-refresh pages instead.
 
-/about/ /#contact 301
 /archive/ /writing/ 301
 /author/ /writing/ 301
 /azure-devops-yaml-pipelines-the-land-of-confusion/ /monitoring-azure-devops-build-pipelines-with-prometheus-and-grafana/ 301

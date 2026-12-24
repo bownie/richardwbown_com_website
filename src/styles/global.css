@@ -188,6 +188,7 @@ ol {
   color: var(--ink);
   font-size: 0.875rem;
   text-decoration: none;
+  text-transform: uppercase;
 }
 
 .desktop-nav a:hover,
@@ -210,6 +211,7 @@ ol {
   cursor: pointer;
   font-size: 0.875rem;
   list-style: none;
+  text-transform: uppercase;
 }
 
 .mobile-menu summary::-webkit-details-marker {
@@ -716,6 +718,11 @@ time {
   background: var(--surface);
 }
 
+.about-work-cta {
+  max-width: var(--reading-width);
+  margin: 0 auto;
+}
+
 .post-cta h2 {
   margin-block: 0 var(--space-1);
   font-size: 1.4rem;
@@ -871,6 +878,169 @@ time {
   background: transparent;
 }
 
+.home-page .home-writing {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.featured-post {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.featured-post-copy {
+  min-width: 0;
+}
+
+.featured-post .section-label {
+  margin-bottom: var(--space-2);
+}
+
+.featured-preview,
+.recent-post-preview {
+  display: block;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.featured-preview {
+  width: min(100%, 32rem);
+  justify-self: end;
+  aspect-ratio: 1;
+}
+
+.recent-post-preview {
+  margin-bottom: var(--space-2);
+  aspect-ratio: 4 / 3;
+}
+
+.featured-preview img,
+.recent-post-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin-bottom: var(--space-2);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.post-category {
+  color: var(--accent-warm);
+  font-weight: 600;
+}
+
+.featured-post h1 {
+  max-width: 18ch;
+  font-size: clamp(2.75rem, 7.5vw, 6rem);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+
+.featured-post h1 a,
+.recent-post-card h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.featured-post h1 a:hover,
+.recent-post-card h2 a:hover {
+  color: var(--accent);
+}
+
+.featured-summary {
+  max-width: 62ch;
+  margin-block: var(--space-3);
+  color: var(--muted);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+}
+
+.featured-read-more {
+  font-weight: 650;
+}
+
+.recent-post-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) clamp(1.5rem, 5vw, 4rem);
+  margin: 0;
+  padding: var(--space-4) 0 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.recent-post-card {
+  display: grid;
+  grid-template-columns: minmax(5rem, 0.38fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  align-items: start;
+  column-gap: clamp(0.75rem, 2vw, 1.25rem);
+  row-gap: 0.15rem;
+  min-width: 0;
+}
+
+.recent-post-card .recent-post-preview {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  margin: 0;
+  aspect-ratio: 1;
+}
+
+.recent-post-card .home-post-meta {
+  grid-column: 2;
+  grid-row: 1;
+  margin-bottom: 0.25rem;
+}
+
+.recent-post-card h2 {
+  grid-column: 2;
+  grid-row: 2;
+  margin-bottom: var(--space-1);
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
+  letter-spacing: -0.035em;
+}
+
+.recent-post-card > p:last-child {
+  grid-column: 2;
+  grid-row: 3;
+  margin: 0;
+  color: var(--muted);
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(12rem, 0.8fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 5rem);
+  width: min(calc(100% - 2rem), var(--content-width));
+  margin-inline: auto;
+  padding-block: clamp(3rem, 7vw, 5rem) var(--space-12);
+}
+
+.about-layout h1 {
+  margin-bottom: var(--space-3);
+  font-size: clamp(2.4rem, 6vw, 4rem);
+}
+
+.about-layout p {
+  max-width: var(--reading-width);
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.about-layout .profile-photo {
+  width: min(100%, 22rem);
+}
+
 .home-page .section-heading {
   display: grid;
   grid-template-columns: minmax(8rem, 0.42fr) minmax(0, 1fr);
@@ -938,11 +1108,29 @@ time {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .featured-post {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .featured-preview {
+    width: min(100%, 28rem);
+    justify-self: start;
+  }
+
   .home-page .hero .profile-photo {
     order: 1;
     justify-self: start;
     width: min(62%, 240px);
     margin-top: var(--space-3);
+  }
+
+  .about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .about-layout .profile-photo {
+    width: min(62%, 18rem);
+    margin-top: 0;
   }
 }
 
@@ -950,6 +1138,11 @@ time {
   .home-page .section-heading {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-1);
+  }
+
+  .recent-post-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
   }
 
   .home-page .writing-item {
