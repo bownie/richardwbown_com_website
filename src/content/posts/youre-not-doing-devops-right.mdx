@@ -1,7 +1,7 @@
 ---
-title: "You're Not Doing Devops Right"
+title: "You're Not Doing DevOps Right"
 date: "2026-12-24"
-summary: "Your tools and organisational structure is hurting your security posture and distracting you from good engineering practice."
+summary: "A CI/CD pipeline isn't DevOps, and more tools and dashboards won't fix your security posture. Engineering competence will."
 category: "Platform engineering"
 tags:
   - DevOps
@@ -16,74 +16,98 @@ originalUrl: "https://richardwbown.com/youre-not-doing-devops-right/"
 
 For most organisations, when we say we are doing modern software engineering the
 tools and behaviours seem to come bundled together. We need CI/CD automation pipelines,
-oodles of YAML, json for good measure, infrastructure as code, public and private
-cloud integration, Docker, containers, kubernetes, powerful laptops, secret
+oodles of YAML, JSON for good measure, infrastructure as code, public and private
+cloud integration, Docker, containers, kubernetes, powerful laptops, secrets
 scanners, artifact repositories and so on.
 
-The working environment almost creates itself because of 'industry good practice' and
-simply because the tools are what people are used to. Yet the same mistakes are being
-made over and over again. You might use infrastructure as code, does this mean that
-you can destroy and recreate all of your infra regularly with zero downtime? Are your
-teams skilled and trusted enough to make safe changes to their own infra? Are those
-changes verifiable and is what they build conformant with your security principles?
-If so, how do you check, enforce and report on that?
+The engineering environment almost creates itself because industry good practice says
+we do what other organisations do and simply because the tools are what people are used
+to. Yet the same mistakes are made over and over again. You might use infrastructure as
+code but does this mean that you can destroy and recreate all of your infra regularly
+with zero downtime without losing data? Are your teams skilled and trusted enough to
+make safe changes to their own infra? Are those changes verifiable and is what they
+build conformant with your security principles? If so, how do you check, enforce and
+report on that?
 
-There is a temptation in any organisation to try and fix gaps in process in a piecemeal
-and reactive fashion, and unfortunately, this seems to have become the standard way of
-dealing with security and compliance issues. Security, a little like testing, is seen
-as something everyone must do without any single team or person's responsbility - it's a
-shared responsibility that we often seek to enforce after the app has been deployed or
-after the infrastructurehas been created.
+With ever increasing emphasis on security posture, there is a temptation in any organisation
+to try and fix gaps in process in a piecemeal and reactive fashion. Unfortunately, this seems
+to have become the standard way of dealing with security and compliance issues. Security, a
+little like testing, is seen as something everyone must do, often without any single team or
+person being individually responsible. A shared responsibility that is often enforced only
+after the app or after the infrastructure has been deployed.
 
-In the recent [DORA banking regulations](https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en),
-there is a shift of repsonibility to make regulated financial institutions responsible for their systems whether
-they are externally hosted, or provided by a third party or not.  This means that banks need to have an effective
-way of responding to threats that they are resposible for. Suddenly we see that everyone in banking is looking to
-see how they can often retrofit security best practice into existing deployed systems and processes.
+Since January 2025, the [DORA banking regulations](https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en)
+have made regulated financial institutions fully responsible for the
+security of their systems whether they are self-hosted or provided by a third party.  Organisations need
+to be able to show they have an effective way of responding to threats no matter whether they arise
+in third party code or misconfigured systems. As a consequence of this, suddenly we see that everyone
+in these industries is looking to retrofit security best practice into existing systems and processes.
 
-This leads to a sort of extrene busywork that we see not just in banking but all over industry.
+This leads to a sort of extreme busywork, not just in banking, but all over industry.
 From banks to energy companies to SaaS companies to startups, we're all chasing
-our tails, security-wise, especially since the advent of LLMs that have overburdened our
-infra and security backlogs with threats and esclations on a daily basis.
-
-In the last two years the majority of my job as a DevOps engineer has been taken up with
-the automation of patching of servers and responding to threats rather than building new
-systems.
+our tails, security-wise. And in 2026, we have seen new and faster attacks on our systems.
+LLMs have overburdened our infra and security backlogs with threats and escalations on a daily basis.
 
 The typical response to these threats is to measure, report and of course ultimately
 enforce with speed and attention to detail. This means infrastructure and applications
-need to be patched with ever increasing frequency and priority and managaement are more
-and more involved in the details. Dashboards are
-created and managers send messages to all staff to make sure they enforce
-complaincy on the infra that they are responsible for. And while this
-works, it's not a sustainble practice. It's reactive, it's process heavy and it
-costs large amounts of time and it interrupts the flow of any real work. 
+need to be patched with ever increasing frequency and priority and management are more
+and more involved in the details.
 
-This is larger than just a security problem, we have a DevOps problem. The interdependent
-system of CI/CD tool that are knitted together insides organisations actively work against
-good engineering principles. While it's possible to build infra daily - many departments
-still treat their servers as snowflakes or 'pets' rather than 'cattle'. And likewise 
-the tools constrain teams instead of allowing them to fully take ownership of infra,
+Over the last three years, the majority of my job as a DevOps engineer has been taken up with
+the automation of patching of servers and responding to threats rather than building 
+new systems. This means in many cases, responding to reports, building patching systems for
+consistency and reliability as well as decommissioning systems that are no longer used.
+
+While this approach works, it's not a sustainable practice. It's reactive, it's process heavy
+and it costs large amounts of time and it interrupts the flow of any real work.
+
+To me this speaks to a larger issue than just a security problem. We have a DevOps problem.
+There are several times over the last few years that I've said to myself that it's like
+DevOps has never existed. Or at least that the principles have been misconstrued and we've
+forgotten why we're doing the things we do.
+
+The interdependent system of CI/CD tools that are knitted together inside organisations actively
+works against good engineering principles. While it's possible to build infra daily, many departments
+still treat their servers as snowflakes or 'pets' rather than 'cattle'. This means long-lived
+machines, or fragile infrastructure that is difficult to rebuild. These systems must either be patched,
+or removed and rebuilt in another form. Often when they are rebuilt, they become another 
+timebomb waiting to pop up on a security dashboard.
+
+Many times, these internal systems only exist to provide information to managers about 
+security and patching statuses. So we're building systems that are themselves insecure to 
+report on security.
+
+And likewise, tools constrain teams instead of allowing them to fully take ownership of infra,
 app deployments, security and compliance. Therefore the whole 'you build it, you run it'
-lifecycle we aim for is often further away than ever from our reach. This is because our
-organisations are now paranoid about change. Even those teams who have are running a reliable
-and scalable kubernetes application, via golden paths or landing zones, will feel the pain of
+DevOps lifecycle we aim for is often further away than ever from our reach. This is because our
+organisations are now paranoid about change. Even those teams who are running a reliable
+and scalable Kubernetes application, via golden paths or landing zones, will feel the pain of
 change when it comes to changes in security posture unless they are baked in from the
 start.
 
 Real teams always have mixed responsibilities. Our DevOps tooling can't really ever
-address that in a single solution.
+address that in a single solution and our teams are so narrow in their knowledge that they
+can't always think of good solutions to these problems without building more systems.
 
 Even our 'rockstars', the platform teams, can struggle here. They may provide a valuable
 internal service based on engineering a common layer for your other teams, but is
-relieving cognitive load so important when the ability of engineers to think on their
-feet more relevant in a post-LLM engineering world? Are platforms actually
-still delivering value for money right now? Instead shouldn't you be thinking about
-training or hiring for the actual skills that your organisation is lacking?
+reducing cognitive load so important when the ability of engineers to think on their
+feet is compromised? Isn't it more relevant to think about fewer layers and fewer systems
+in a post-LLM engineering world? So ask yourself, are platforms actually still delivering
+value for money right now? Instead shouldn't you be thinking about training or hiring for
+the actual skills that your organisation is lacking?
 
 This, I feel, is the real impact of many years of investing in the wrong things. 
 Rather than championing good engineering, we build, buy and integrate more and more
-complicated systems.
+complicated systems, often purely to report on other systems.
+
+I've seen many instances of Kubernetes or AI-powered platforms being built often by a
+lone developer or a small team, specifically so that they can add Kubernetes or AI/LLM
+experience to their CV. Managers often feel they should allow innovation in their teams,
+for no other reason than they can then report to their manager that they allow innovation.
+
+This works counter to how good systems are built. We don't apply technology purely because
+it exists and we want to stay up to date, we apply it to solve a problem.
 
 I feel that the engineering culture in many large organisations is broken.
 Instead of hiring or training for real engineering understanding, we have built
@@ -100,9 +124,12 @@ or launching another platform, or another platform team, or buying another tool,
 you take a long look at your engineering competence and ask yourself, what will
 making a change to my organisation or infrastructure estate mean for faster delivery of
 value to my customers? How will it help in any outage? If, or rather when, I
-receive a any security threat within my infrastructure and application estate
+detect a security threat within my infrastructure and application estate
 what is my ability to react and quickly fix that problem?
 
-One thing I think we can all agree is that in 2027, we're all going to be spending
+One thing I think we can all agree on is that in 2027, we're all going to be spending
 a lot more time patching our infrastructure and applications. The real question is
-how do we minimise the impact that this will have on our projects?
+how do we minimise the impact that this will have on our projects and our business?
+
+Start by asking whether you can destroy and rebuild what you run, safely and without
+losing data, because if you can't, another dashboard or another pipeline won't save you.
