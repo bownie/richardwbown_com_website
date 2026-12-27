@@ -21,6 +21,8 @@ const posts = defineCollection({
     // Kept out of the writing index, homepage and RSS feed, but still built and
     // listed in the sitemap so the old WordPress URL keeps ranking.
     unlisted: z.boolean().optional(),
+    // Drafts are not published in listings, feeds, routes, or the sitemap.
+    draft: z.boolean().optional(),
     // Which end-of-article call to show; defaults to the consulting CTA.
     callout: z.enum(["consulting", "fiction"]).optional(),
     // Square image used for the post preview and article hero.

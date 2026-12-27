@@ -21,32 +21,32 @@ const popularSlugs = [
   "the-passive-aggressive-pull-request"
 ];
 
-const posts = await getCollection("posts");
+const posts = (await getCollection("posts")).filter(
+  (post) => !post.data.draft && !post.data.unlisted
+);
 const popular = popularSlugs
   .map((slug) => posts.find((post) => post.id.replace(/\.mdx?$/, "") === slug))
   .filter((post): post is CollectionEntry<"posts"> => Boolean(post));
 ---
 
 <BaseLayout
-  title="Page not found — Richard W. Bown"
-  description="That page no longer exists. Browse the writing by category, or start with the most-read posts."
+  title="404 — Page not found — Richard W. Bown"
+  description="That page could not be found. Browse the writing by category or explore popular posts."
   canonicalPath="404.html"
 >
   <div class="reading-layout">
-    <h1>Page not found</h1>
+    <p class="section-label">404 · PAGE NOT FOUND</p>
+    <h1>This page isn’t here.</h1>
     <p class="lede">
-      That URL no longer exists. If you followed an old link to an article, it
-      is probably in the writing index — everything below is live.
+      The address may be wrong, or the page may have moved. Try the homepage or
+      browse the writing instead.
     </p>
-
-    <section aria-labelledby="not-found-sections">
-      <h2 id="not-found-sections">Start here</h2>
-      <ul class="post-list">
-        <li><a href={sitePath("writing/")}>All writing</a></li>
-        <li><a href={sitePath("#about")}>About Richard</a></li>
-        <li><a href={sitePath("#contact")}>Contact</a></li>
-      </ul>
-    </section>
+    <div class="hero-actions">
+      <a class="button button--primary" href={sitePath("")}>Go to homepage</a>
+      <a class="button button--secondary" href={sitePath("writing/")}>
+        Browse all writing
+      </a>
+    </div>
 
     <section aria-labelledby="not-found-categories">
       <h2 id="not-found-categories">By category</h2>

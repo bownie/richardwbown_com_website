@@ -2,6 +2,16 @@
 
 A minimal static personal site built with Astro. Writing is stored in Markdown/MDX content collections and published at the original article slugs.
 
+## Preview a draft post locally
+
+Draft posts are available only through the local development server. Start it with:
+
+```sh
+npm run dev
+```
+
+Then open the URL printed by Astro and add the post slug. For example, preview the architecture draft at `http://localhost:4321/architecture-and-architects/` (Astro may choose another port if 4321 is already in use). A post marked `draft: true` stays out of the home page, writing index, RSS feed, and production builds. `SITE_MODE=preview npm run build` is still a build for deployment, so it does not include drafts.
+
 ## Run locally
 
 ```sh
