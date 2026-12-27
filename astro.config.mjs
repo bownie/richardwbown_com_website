@@ -65,6 +65,18 @@ export const redirectDestinations = {
     "/do-bounded-contexts-and-domain-driven-design-even-matter/",
   "/how-to-tackle-a-legacy-codebase/":
     "/legacy-systems-and-the-cost-of-hidden-technical-debt/",
+  "/embracing-legacy-and-tech-debt/":
+    "/legacy-systems-and-the-cost-of-hidden-technical-debt/",
+  "/how-to-be-a-happy-engineer/": "/how-to-be-a-happier-software-engineer/",
+  "/how-to-be-a-contented-engineer/": "/how-to-be-a-happier-software-engineer/",
+  "/optimizing-for-engineering-happiness/":
+    "/how-to-be-a-happier-software-engineer/",
+  "/susanne-keiser-architecture-for-flow/":
+    "/susanne-kaiser-architecture-for-flow/",
+  "/the-successful-platform-is-a-product/":
+    "/how-to-build-a-successful-platform-team/",
+  "/why-i-wrote-a-novel-instead-of-another-business-book/":
+    "/why-did-i-write-a-novel-about-it-and-software-engineering/",
   "/thinking-in-systems-change-management/":
     "/the-hidden-dangers-of-systems-thinking/",
   "/do-you-need-to-build-an-internal-developer-platform/":
