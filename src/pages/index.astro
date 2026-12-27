@@ -6,7 +6,7 @@ import { postImageSize } from "../data/post-image-size";
 import { sitePath } from "../utils/site-url";
 
 const posts = (await getCollection("posts"))
-  .filter((post) => !post.data.unlisted)
+  .filter((post) => !post.data.draft && !post.data.unlisted)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const [latestPost, ...recentPosts] = posts;
 const readingMinutes = (post: (typeof posts)[number]) =>
@@ -129,12 +129,9 @@ const person = {
         <p class="section-label">Contact</p>
       </header>
       <p class="perspective-copy">
-        For a question or a thoughtful exchange, you can find me in a couple of places.
+        For a question or a thoughtful exchange, find me through the social
+        links in the footer.
       </p>
-      <ul class="contact-links">
-        <li><a href={socialLinks.linkedin}>LinkedIn</a></li>
-        <li><a href={socialLinks.bluesky}>Bluesky</a></li>
-      </ul>
     </section>
   </div>
 </BaseLayout>

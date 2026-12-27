@@ -6,7 +6,7 @@ import { categorySlug } from "../utils/category-slug";
 import { sitePath } from "../utils/site-url";
 
 const posts = (await getCollection("posts")).filter(
-  (post) => !post.data.unlisted
+  (post) => !post.data.draft && !post.data.unlisted
 );
 const categories = [
   "Architecture",
